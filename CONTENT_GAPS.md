@@ -7,6 +7,18 @@ empty (or every remaining gap explicitly accepted by Stephen) before launch — 
 
 Source: `HANDOFF.md` section 10, plus anything found while building.
 
+## 2026-11-30 kitchen1 swapped for a real kitchen photo
+
+The prior `kitchen1` photo (`open-living-kitchenette.png`, in place since 2026-11-20) was flagged
+again when it surfaced as the homepage's first "Explore kitchens" service block photo
+(LANDING-MOBILE-CLEANUP.md 2.2) — Tobi confirmed it's not a kitchen shot and supplied a new one
+directly (dark Shaker cabinetry, white-topped island, stainless fridge; now
+`src/assets/projects/kitchen/dark-cabinetry-kitchen-island.png`). Swapped in `project-images.ts`'s
+`kitchen1` slot, which also feeds `/visualize/`'s kitchen-tier example and the Kitchens gallery —
+this resolves the `kitchen1` half of the 2026-11-16 open item below (the `bathroom1` half is
+still open). Same as other photos Tobi supplies directly rather than scrapes, taken on his word
+that it's real Design Scope work; not independently cross-checked against a specific known job.
+
 ## 2026-11-25 10% offer is cabinet-costs-only — reverses the 2026-11-13 call
 
 The client confirmed directly, while filing A2P 10DLC registration, that the 10% new-customer
@@ -563,12 +575,13 @@ tile-kitchen.png`, `spa-bathroom.png`, via `mockup-images.ts`), replacing the re
       ("Bright Blue-Gray Subway Tile Kitchen.png"), not a camera original, so treat as
       unconfirmed/enhanced rather than a straight real photo until Stephen confirms. Swap for
       his real (unenhanced) photos before launch, same as everything else in this file.
-- [ ] The gallery's first kitchen photo ("White kitchen with reflective island", `kitchen1`)
-      and first bathroom photo ("Tub and double-sink vanity", `bathroom1`) were likewise
-      swapped for enhanced versions Tobi supplied directly — same room in each case (verified
-      side by side: same light fixture/cabinetry for the kitchen, same mirror/tub/vanity for
-      the bathroom), not a fresh scrape. Same unconfirmed/enhanced caveat as the hero photos
-      above; swap for Stephen's real unenhanced originals before launch.
+- [x] ~~The gallery's first kitchen photo ("White kitchen with reflective island", `kitchen1`)~~
+      — superseded; see the 2026-11-30 entry above. `kitchen1` is now a different, later photo
+      entirely, not the enhanced version this item originally described.
+- [ ] The gallery's first bathroom photo ("Tub and double-sink vanity", `bathroom1`) was
+      swapped for an enhanced version Tobi supplied directly — same room (verified side by
+      side: same mirror/tub/vanity), not a fresh scrape. Unconfirmed/enhanced caveat as the
+      hero photos above; swap for Stephen's real unenhanced original before launch.
 - [ ] `ThreeDDesignBlock.astro`'s "3D render · image needed" slot (Kitchens/Bathrooms pages)
       previously had no image at all, per CLAUDE.md rule 1 — now filled with a hand-drawn/
       rendered-style sketch Tobi supplied. Still not an actual 3D render of a real Design

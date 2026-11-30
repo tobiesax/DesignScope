@@ -13,16 +13,15 @@
 // enhanced rather than a straight camera original until Stephen confirms
 // — see CONTENT_GAPS.md.
 import kitchenHero from '../assets/projects/kitchen/gallery-07.jpg';
-// kitchen1 replaced 2026-11-20 at Tobi's explicit request with a photo
-// from his own "Photos to Edit" batch — flagged to him first that it's
-// actually a living/dining room (a sliver of white cabinetry is visible
-// far in the background; no island at all), not the kitchen its old
-// title claimed, and that this slot also feeds the live /visualize/
-// tool's kitchen-tier example and the Kitchens gallery. Confirmed anyway
-// ("the idea is to capture different services"), so kept here, but
-// captioned for what the photo actually shows rather than repeating the
-// old "White kitchen with reflective island" claim.
-import kitchen1 from '../assets/projects/kitchen/open-living-kitchenette.png';
+// kitchen1 replaced again 2026-11-30, at Tobi's request, with a real
+// kitchen photo (dark Shaker cabinetry, white-topped island, stainless
+// fridge) — the prior 2026-11-20 photo in this slot was
+// flagged on arrival as actually a living/dining room, not a kitchen,
+// and surfaced as the homepage's first "Explore kitchens" service block
+// photo (LANDING-MOBILE-CLEANUP.md 2.2), which is what prompted this
+// swap. This slot also feeds the live /visualize/ tool's kitchen-tier
+// example and the Kitchens gallery.
+import kitchen1 from '../assets/projects/kitchen/dark-cabinetry-kitchen-island.png';
 import kitchen3 from '../assets/projects/kitchen/gallery-03.jpg';
 import kitchen5 from '../assets/projects/kitchen/gallery-05.jpg';
 import kitchen6 from '../assets/projects/kitchen/gallery-06.jpg';
@@ -92,12 +91,13 @@ import restorationRebuild1 from '../assets/projects/restoration/rebuilt-office-b
 // Scraped 2026-11-18 from the live site's own `/gallery` page, "Kitchen
 // Designs" category ("kitchen-designs-gallery-*"), for the Kitchens page's
 // full PhotoGallery section. High confidence real: these four, plus
-// `kitchen1` and `kitchen3` above, are all the SAME real open-concept
-// kitchen/bar remodel — confirmed by matching details across shots (the
-// same gray glossy cabinetry, black bar stools, "COFFEE TIME" shelf sign,
-// wine fridge, Roomba) — just a different live-site page than where
-// kitchen1/kitchen3 were originally scraped from, giving far more angles
-// of one well-documented real project. Not six different kitchens.
+// `kitchen3` above, are all the SAME real open-concept kitchen/bar
+// remodel — confirmed by matching details across shots (the same gray
+// glossy cabinetry, black bar stools, "COFFEE TIME" shelf sign, wine
+// fridge, Roomba) — just a different live-site page than where kitchen3
+// was originally scraped from, giving far more angles of one
+// well-documented real project. `kitchen1` (above) is a separate,
+// unrelated real kitchen, not part of this same project.
 import barKitchenRange from '../assets/projects/kitchen/bar-kitchen-range.jpg';
 import barKitchenWineNook from '../assets/projects/kitchen/bar-kitchen-wine-nook.jpg';
 import barKitchenWide from '../assets/projects/kitchen/bar-kitchen-wide.jpg';
@@ -136,7 +136,7 @@ export const projectImages = {
 // Short, honest titles distilled from the live site's own alt text —
 // nothing invented. No `town` field: unknown, don't guess.
 export const kitchenProjects = [
-  { id: 'kitchen-1', title: 'Open-concept living space with kitchenette', img: 'kitchen1' as const },
+  { id: 'kitchen-1', title: 'Dark cabinetry kitchen with white-topped island', img: 'kitchen1' as const },
   { id: 'kitchen-3', title: 'Open-plan kitchen and bar seating', img: 'kitchen3' as const },
   { id: 'kitchen-5', title: 'White kitchen with stainless refrigerator', img: 'kitchen5' as const },
   { id: 'kitchen-6', title: 'White kitchen with built-in ovens', img: 'kitchen6' as const },
@@ -155,7 +155,7 @@ export const kitchenGalleryPhotos = [
   { src: projectImages['bar-kitchen-range'], alt: 'Gray kitchen range wall with dark glossy cabinetry' },
   { src: projectImages.kitchen3, alt: 'Open-plan kitchen and bar seating' },
   { src: projectImages['bar-kitchen-island'], alt: 'Kitchen island with pendant lighting and bar stools' },
-  { src: projectImages.kitchen1, alt: 'Open-concept living space with kitchenette' },
+  { src: projectImages.kitchen1, alt: 'Dark cabinetry kitchen with a white-topped island and bar seating' },
   { src: projectImages['bar-kitchen-wine-nook'], alt: 'Built-in wine fridge and coffee station nook' },
   { src: projectImages.kitchen5, alt: 'White kitchen with stainless refrigerator' },
 ];
