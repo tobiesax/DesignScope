@@ -36,6 +36,19 @@ const commercialWhyIcons: Record<string, string> = {
   '24/7 emergency cover':
     '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
 };
+
+// Same approach, for the "Who we work with" sectors band below.
+const sectorIcons: Record<string, string> = {
+  Offices:
+    '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  Retail:
+    '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  'Multi-family':
+    '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  'Healthcare & dental': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  Restaurants:
+    '<path d="M3 2v7a2 2 0 0 0 4 0V2"/><path d="M5 9v13"/><path d="M19 2a4 4 0 0 0-4 4v4h4"/><path d="M19 10v12"/>',
+};
 ---
 
 <Layout
@@ -126,7 +139,22 @@ const commercialWhyIcons: Record<string, string> = {
     <div class="grid gap-[3px] [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
       {sectors.map((s) => (
         <div class="bg-paper-muted flex flex-col gap-2 p-5.5">
-          <span class="text-[15.5px] font-black">{s.t}</span>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[15.5px] font-black">{s.t}</span>
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="text-brand-dark flex-shrink-0"
+              set:html={sectorIcons[s.t] ?? ''}
+            />
+          </div>
           <span class="text-muted text-[12.5px] leading-relaxed">{s.b}</span>
         </div>
       ))}
