@@ -102,9 +102,32 @@ const sectorIcons: Record<string, string> = {
 
   <section class="flex flex-col gap-3.5 px-4 py-12 sm:px-7">
     <h2 class="text-[24px] font-black tracking-tight sm:text-[28px]">{commercial.introHeading}</h2>
-    {commercial.introBody.map((p) => (
-      <p class="text-ink-soft max-w-2xl text-[15px] leading-relaxed">{p}</p>
-    ))}
+    <p class="text-ink-soft max-w-2xl text-[15px] leading-relaxed">{commercial.introBody[0]}</p>
+    <!-- Native <details>/<summary> — no new JS, no dependency, fully
+         keyboard/screen-reader accessible for free. Tobi's request:
+         keep the consultation/pricing/permits paragraph behind a "Read
+         more" toggle rather than always showing both paragraphs. -->
+    <details class="group max-w-2xl">
+      <summary class="inline-flex cursor-pointer list-none items-center gap-2 text-[13px] font-extrabold tracking-[0.08em] uppercase [&::-webkit-details-marker]:hidden">
+        <span class="border-brand border-b-2 pb-0.5 group-open:hidden">Read more</span>
+        <span class="border-brand hidden border-b-2 pb-0.5 group-open:inline">Read less</span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="transition-transform group-open:rotate-90"
+        >
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </summary>
+      <p class="text-ink-soft mt-3.5 text-[15px] leading-relaxed">{commercial.introBody[1]}</p>
+    </details>
   </section>
 
   <section class="border-border-soft grid gap-7 border-t px-4 py-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
