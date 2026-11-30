@@ -5,7 +5,10 @@ import { Image } from 'astro:assets';
 import { mockupImages } from '../../data/mockup-images';
 ---
 
-<section>
+<!-- mb-10: breathing room before ReviewCarousel (Tobi's request) — without
+     it, this full-bleed dark band ran straight into the reviews section's
+     own solid dark background with no seam between them. -->
+<section class="mb-10">
   <a
     href="/restoration/"
     class="relative flex min-h-[208px] items-center overflow-hidden sm:min-h-[224px]"
