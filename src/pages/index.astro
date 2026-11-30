@@ -22,21 +22,21 @@ import ServiceArea from '../components/home/ServiceArea.astro';
 import ThreeUpBand from '../components/home/ThreeUpBand.astro';
 import { VISUALIZER_ENABLED, HERO_VARIANT_DEFAULT } from '../data/feature-flags';
 
-// Page order originally matched the GrowthOS design handoff's home page
-// spec (README.md "Screens → Home") for the Hero → Trust badges →
-// Emergency panel run, at Tobi's request. ReviewCarousel's reviews are real
-// curated Google reviews, owner-editable via the Keystatic admin UI
-// (/keystatic) — see src/content/reviews/.
+// Page order previously matched the GrowthOS design handoff's home page
+// spec (Hero → Trust badges → About → How it works → Visualizer →
+// Emergency → Recent work → Reviews → ...), built up through several
+// rounds of reordering at Tobi's request (Trust badges, Visualizer and
+// Emergency panel each moved at different points — see git history for
+// that back-and-forth).
 //
-// AboutPreview sits right after Trust badges (moved back below it at
-// Tobi's request, having briefly sat directly below the hero instead).
-// VisualizerBand sits right before Recent work, per Tobi's follow-up
-// request (originally placed directly below the hero instead, per the AI
-// Room Visualizer plan doc's "most strategic placement", section 12).
-// EmergencyPanel (the "Fire · 24/7" band) was later moved to right after
-// VisualizerBand, at Tobi's request — it now comes after the "See your
-// kitchen remodeled in 60 seconds" free-tool band instead of before
-// HowItWorks.
+// Reordered again 2026-11-30 per LANDING-MOBILE-CLEANUP.md's "Suggested
+// final order": the 3 service blocks (FeaturedProjects, formerly "Recent
+// work") now sit right after the trust marquee, ahead of About — moving
+// the site's real proof (real project photos, one click from each
+// service page) above the fold sooner, before the shorter About section.
+// Everything from HowItWorks onward keeps its previous relative order.
+// ReviewCarousel's reviews are real curated Google reviews, owner-editable
+// via the Keystatic admin UI (/keystatic) — see src/content/reviews/.
 //
 // Hero variant: ?hero=scroll or ?hero=classic overrides HERO_VARIANT_DEFAULT
 // (PUBLIC_HERO_VARIANT) for this request only — see ScrollHero.astro and
@@ -53,11 +53,11 @@ const heroVariant =
 >
   {heroVariant === 'scroll' ? <ScrollHero /> : <Hero />}
   <TrustBadges />
+  <FeaturedProjects />
   <AboutPreview />
   <HowItWorks />
   {VISUALIZER_ENABLED && <VisualizerBand variant="full" />}
   <EmergencyPanel />
-  <FeaturedProjects />
   <ReviewCarousel />
   <ShowroomBlock />
   <Offers compact />
