@@ -122,6 +122,39 @@ const localBusinessLd = {
         });
       })();
     </script>
+    {import.meta.env.DEV && (
+      <script is:inline>
+        // Dev-only guard: a layout-width bug (an element that can't shrink,
+        // e.g. a wide flex row) silently widens the whole page past the
+        // viewport on mobile, which `overflow-x: hidden` only hides rather
+        // than fixing. Flags the culprit element in the console instead of
+        // shipping it unnoticed.
+        (function () {
+          function checkOverflow() {
+            var doc = document.documentElement;
+            if (doc.scrollWidth <= window.innerWidth) return;
+            var overflowEl = null;
+            var maxRight = window.innerWidth;
+            document.querySelectorAll('body *').forEach(function (el) {
+              var rect = el.getBoundingClientRect();
+              if (rect.right > maxRight + 1) {
+                maxRight = rect.right;
+                overflowEl = el;
+              }
+            });
+            console.error(
+              '[overflow-guard] page is ' +
+                doc.scrollWidth +
+                'px wide in a ' +
+                window.innerWidth +
+                'px viewport.',
+              overflowEl,
+            );
+          }
+          window.addEventListener('load', checkOverflow);
+        })();
+      </script>
+    )}
   </head>
   <body>
     {gtmId && (

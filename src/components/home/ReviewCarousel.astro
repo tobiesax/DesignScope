@@ -56,20 +56,25 @@ const sampleAggregateRating = await getReviewsSettings();
     </div>
 
     <div class="flex items-center justify-between gap-3">
-      <div id="review-dots" class="flex gap-1.5">
-        {sampleReviews.map((_, i) => (
-          <button
-            type="button"
-            data-dot={i}
-            aria-label={`Show review ${i + 1}`}
-            class:list={[
-              'h-1 cursor-pointer transition-[width,background-color]',
-              i === 0 ? 'bg-brand w-7' : 'w-3 bg-[#444444]',
-            ]}
-          ></button>
-        ))}
+      <div class="flex min-w-0 flex-1 items-center overflow-hidden">
+        <span id="review-counter" aria-live="polite" class="text-on-dark-muted text-[13px] font-bold sm:hidden">
+          1 / {sampleReviews.length}
+        </span>
+        <div id="review-dots" class="hidden min-w-0 flex-1 gap-1.5 overflow-hidden sm:flex">
+          {sampleReviews.map((_, i) => (
+            <button
+              type="button"
+              data-dot={i}
+              aria-label={`Show review ${i + 1}`}
+              class:list={[
+                'h-1 cursor-pointer transition-[width,background-color]',
+                i === 0 ? 'bg-brand w-7' : 'w-3 bg-[#444444]',
+              ]}
+            ></button>
+          ))}
+        </div>
       </div>
-      <div class="flex gap-1.5">
+      <div class="flex flex-shrink-0 gap-1.5">
         <button
           type="button"
           id="review-prev"
@@ -96,6 +101,7 @@ const sampleAggregateRating = await getReviewsSettings();
 <script>
   const track = document.getElementById('review-track');
   const dotsWrap = document.getElementById('review-dots');
+  const counter = document.getElementById('review-counter');
   const prevBtn = document.getElementById('review-prev');
   const nextBtn = document.getElementById('review-next');
   if (track && dotsWrap && prevBtn && nextBtn) {
@@ -111,6 +117,7 @@ const sampleAggregateRating = await getReviewsSettings();
         dot.classList.toggle('bg-[#444444]', !active);
         dot.classList.toggle('w-3', !active);
       });
+      if (counter) counter.textContent = `${index + 1} / ${cards.length}`;
     };
 
     const io = new IntersectionObserver(
