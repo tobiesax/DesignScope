@@ -133,9 +133,9 @@ const sectorIcons: Record<string, string> = {
   <!-- Redesigned 2026-11-30 at Tobi's request, from a layout preview built
        with a reference site's alternating photo+text pattern applied to
        Design Scope's own brand tokens: each list now sits beside a real
-       project photo instead of as a text-only two-column grid. Sides
-       alternate (renovations: text left/photo right; restorations: photo
-       left/text right) via sm:order. -->
+       project photo instead of as a text-only two-column grid. Both
+       sections run text first, then photo (sm:order on renovations;
+       restorations is just DOM order since it's already text-then-photo). -->
   <section class="border-border-soft grid items-center gap-8 border-t px-4 py-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
     <div class="flex flex-col gap-3 sm:order-2">
       <h3 class="text-xl font-black tracking-tight">{commercial.renovations.heading}</h3>
@@ -172,13 +172,6 @@ const sectorIcons: Record<string, string> = {
   </section>
 
   <section class="grid items-center gap-8 px-4 py-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
-    <Image
-      src={projectImages['restoration-rebuild-1']}
-      alt="Rebuilt and finished office space after a Design Scope commercial renovation"
-      widths={[400, 600, 800]}
-      sizes="(min-width: 640px) 50vw, 100vw"
-      class="aspect-[4/3] w-full object-cover"
-    />
     <div class="flex flex-col gap-3">
       <h3 class="text-xl font-black tracking-tight">{commercial.restorations.heading}</h3>
       <p class="text-ink-soft text-sm leading-relaxed">{commercial.restorations.body}</p>
@@ -204,6 +197,13 @@ const sectorIcons: Record<string, string> = {
         ))}
       </div>
     </div>
+    <Image
+      src={projectImages['restoration-rebuild-1']}
+      alt="Rebuilt and finished office space after a Design Scope commercial renovation"
+      widths={[400, 600, 800]}
+      sizes="(min-width: 640px) 50vw, 100vw"
+      class="aspect-[4/3] w-full object-cover"
+    />
   </section>
 
   <section class="border-border-soft flex flex-col gap-5.5 border-t px-4 py-13 sm:px-7">
