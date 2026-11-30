@@ -1,6 +1,5 @@
 ---
 import { business } from '../../data/business';
-import TextLink from '../shared/TextLink.astro';
 
 // Panel: a real ~30s Design Scope promo video Tobi supplied (Vimeo-encoded
 // originally, per its file metadata), public/media/about-intro-video.mp4 —
@@ -17,6 +16,13 @@ import TextLink from '../shared/TextLink.astro';
 // about-office-poster.webp) rather than the video's own opening title
 // card, so visitors see the actual building before pressing play. Corners
 // rounded to match.
+//
+// No outbound "Read our story" link to /about/ (dropped 2026-11-30, at
+// the client's request) — it was pulling visitors off the homepage
+// before they'd seen the rest of it. The paragraph below is expanded
+// back out instead, to carry more of that context itself rather than
+// just pointing elsewhere for it. Same confirmed facts as /about/'s own
+// opening paragraph, just phrased for a shorter homepage teaser.
 ---
 
 <section class="border-b border-[#e8e8e8]">
@@ -29,10 +35,13 @@ import TextLink from '../shared/TextLink.astro';
         Family-owned since {business.foundedYear}
       </h2>
       <p class="text-muted max-w-xl text-base leading-relaxed">
-        Family-owned since {business.foundedYear}. Free design consultations, honest pricing,
-        6-month workmanship warranty.
+        Design Scope is a locally and family-owned design and construction company, proudly serving
+        the Farmington Valley since {business.foundedYear}. Licensed and insured, we blend
+        thoughtful design with expert craftsmanship under one roof, from free design consultations
+        to a fully equipped showroom where you can see and touch real finishes. Whatever the size of
+        your project, expect honest pricing with no hidden fees and a 6-month workmanship warranty
+        on every job.
       </p>
-      <TextLink href="/about/" label="Read our story" />
     </div>
     <div
       id="home-about-video-wrap"
