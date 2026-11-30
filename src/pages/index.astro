@@ -29,12 +29,16 @@ import { VISUALIZER_ENABLED, HERO_VARIANT_DEFAULT } from '../data/feature-flags'
 // Emergency panel each moved at different points — see git history for
 // that back-and-forth).
 //
-// Reordered again 2026-11-30 per LANDING-MOBILE-CLEANUP.md's "Suggested
-// final order": the 3 service blocks (FeaturedProjects, formerly "Recent
-// work") now sit right after the trust marquee, ahead of About — moving
-// the site's real proof (real project photos, one click from each
-// service page) above the fold sooner, before the shorter About section.
-// Everything from HowItWorks onward keeps its previous relative order.
+// Reordered 2026-11-30 per LANDING-MOBILE-CLEANUP.md's "Suggested final
+// order": the 3 service blocks (FeaturedProjects, formerly "Recent work")
+// moved to right after the trust marquee, ahead of About.
+//
+// Moved again same day, at Tobi's direct follow-up request (a mobile
+// screenshot of just Hero + trust marquee, "this is all I want to see" on
+// first load, plus "move this section to come after how it works"):
+// FeaturedProjects now sits after HowItWorks instead, so the mobile
+// landing view goes straight from the trust marquee into About and How it
+// works before reaching the service blocks.
 // ReviewCarousel's reviews are real curated Google reviews, owner-editable
 // via the Keystatic admin UI (/keystatic) — see src/content/reviews/.
 //
@@ -53,9 +57,9 @@ const heroVariant =
 >
   {heroVariant === 'scroll' ? <ScrollHero /> : <Hero />}
   <TrustBadges />
-  <FeaturedProjects />
   <AboutPreview />
   <HowItWorks />
+  <FeaturedProjects />
   {VISUALIZER_ENABLED && <VisualizerBand variant="full" />}
   <EmergencyPanel />
   <ReviewCarousel />
