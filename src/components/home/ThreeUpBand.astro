@@ -1,26 +1,17 @@
 ---
-// Closing 3-up band — matches the handoff's home page exactly.
+// Closing band (LANDING-MOBILE-CLEANUP.md 2.6) — the old "Commercial" and
+// "Whole-home renovations" cards are gone: whole-home is already one of
+// FeaturedProjects' 3 service blocks (2.2), and Commercial is now a
+// single slim link rather than its own full card. The orange "Not sure
+// where to start?" card stays as the page's final CTA.
+import TextLink from '../shared/TextLink.astro';
 ---
 
-<section class="grid grid-cols-1 gap-[3px] px-4 pb-12 sm:grid-cols-3 sm:px-7">
-  <a href="/commercial/" class="bg-paper-muted flex flex-col gap-2 p-6">
-    <span class="text-[17px] font-black">Commercial</span>
-    <span class="text-muted text-[13px] leading-relaxed">
-      Office, retail and multi-family fit-outs, with after-hours work and one project manager.
-    </span>
-    <span class="border-brand text-ink self-start border-b-2 pb-0.5 text-[12.5px] font-extrabold">
-      Commercial services →
-    </span>
-  </a>
-  <a href="/projects/" class="bg-paper-muted flex flex-col gap-2 p-6">
-    <span class="text-[17px] font-black">Whole-home renovations</span>
-    <span class="text-muted text-[13px] leading-relaxed">
-      Layouts opened up, floors, built-ins and additions, designed and permitted by us.
-    </span>
-    <span class="border-brand text-ink self-start border-b-2 pb-0.5 text-[12.5px] font-extrabold">
-      See whole-home projects →
-    </span>
-  </a>
+<section class="flex flex-col gap-3 px-4 pb-12 sm:px-7">
+  <div class="bg-paper-muted flex flex-wrap items-center justify-between gap-3 px-5 py-5">
+    <span class="text-[14px] font-semibold">Also serving offices, retail and multi-family work.</span>
+    <TextLink href="/commercial/" label="Commercial services" />
+  </div>
   <a href="/book/" data-open-booking class="bg-brand flex flex-col gap-2 p-6">
     <span class="text-paper text-[17px] font-black">Not sure where to start?</span>
     <span class="text-paper text-[13px] leading-relaxed font-medium">

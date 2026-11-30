@@ -28,8 +28,13 @@ const otherTowns = business.serviceAreas.filter((t) => !builtTowns.includes(t));
         {name} →
       </a>
     ))}
-    {otherTowns.map((name) => (
-      <span class="border-line border px-3 py-2.5 text-[12.5px] font-semibold">{name}</span>
-    ))}
+    {otherTowns.length > 0 && (
+      <a
+        href="/areas/"
+        class="border-line border px-3 py-2.5 text-[12.5px] font-semibold hover:bg-[#f0f0f0]"
+      >
+        and {otherTowns.length} more towns ›
+      </a>
+    )}
   </div>
 </section>
