@@ -9,7 +9,7 @@ const builtTowns = business.townPages;
 const otherTowns = business.serviceAreas.filter((t) => !builtTowns.includes(t));
 ---
 
-<section class="flex flex-col gap-3.5 px-4 py-14 sm:px-7">
+<section class="flex flex-col items-center gap-3.5 px-4 py-14 text-center sm:items-start sm:px-7 sm:text-left">
   <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
     Service area
   </span>
@@ -19,7 +19,7 @@ const otherTowns = business.serviceAreas.filter((t) => !builtTowns.includes(t));
   <p class="text-muted max-w-xl text-base leading-relaxed">
     Remodeling across the towns below. Restoration crews cover all of Hartford County, 24/7.
   </p>
-  <div class="flex flex-wrap gap-1.5">
+  <div class="flex flex-wrap justify-center gap-1.5 sm:justify-start">
     {builtTowns.map((name) => (
       <a
         href={`/areas/${name.toLowerCase().replace(/\s+/g, '-')}/`}

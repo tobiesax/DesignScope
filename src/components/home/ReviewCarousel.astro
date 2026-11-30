@@ -11,7 +11,7 @@ const sampleAggregateRating = await getReviewsSettings();
 ---
 
 <section data-dark-section class="bg-dark text-paper flex flex-col gap-5 px-4 py-14 sm:px-7">
-  <div class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex flex-col items-center gap-4 text-center sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:text-left">
     <div class="flex flex-col gap-2">
       <span class="text-brand text-[10px] font-bold tracking-[0.3em] uppercase">Reviews</span>
       <h2 class="text-[26px] font-black tracking-tight sm:text-[34px]">What homeowners say</h2>
@@ -43,7 +43,7 @@ const sampleAggregateRating = await getReviewsSettings();
         <div
           data-review-card
           data-index={i}
-          class="bg-card-dark box-border flex min-w-0 flex-shrink-0 basis-full flex-col gap-3 p-5.5 sm:basis-[calc((100%-20px)/3)]"
+          class="bg-card-dark box-border flex min-w-0 flex-shrink-0 basis-full flex-col items-center gap-3 p-5.5 text-center sm:basis-[calc((100%-20px)/3)] sm:items-start sm:text-left"
           style="scroll-snap-align: start;"
         >
           <span class="text-brand text-[13px] tracking-[0.1em]">★★★★★</span>
@@ -55,8 +55,8 @@ const sampleAggregateRating = await getReviewsSettings();
       ))}
     </div>
 
-    <div class="flex items-center justify-between gap-3">
-      <div class="flex min-w-0 flex-1 items-center overflow-hidden">
+    <div class="flex items-center justify-center gap-3 sm:justify-between">
+      <div class="flex min-w-0 items-center justify-center overflow-hidden sm:flex-1 sm:justify-start">
         <span
           id="review-counter"
           aria-live="polite"
@@ -99,7 +99,9 @@ const sampleAggregateRating = await getReviewsSettings();
     </div>
   </div>
 
-  <span class="text-on-dark-muted text-[11px]">Real reviews from our Google Business Profile.</span>
+  <span class="text-on-dark-muted text-center text-[11px] sm:text-left">
+    Real reviews from our Google Business Profile.
+  </span>
 </section>
 
 <script>

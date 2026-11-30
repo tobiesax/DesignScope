@@ -16,6 +16,15 @@
 // a fraction of the height (a 2x2 grid was tried first, then Tobi asked
 // for one step per line instead, not two side by side). The connector
 // line stays desktop-only.
+//
+// The section heading above is centered on mobile too (2026-11-30, part
+// of a broader "center sections on mobile" pass), but the rows
+// themselves deliberately stay left-aligned via the fixed
+// grid-cols-[3rem_1fr] below — centering the row as a flex unit is
+// exactly the bug fixed earlier that misaligned 01-04 (each row's width
+// varied with its text, so a centered row put each number at a
+// different x position). The grid's column 1 is always 3rem regardless
+// of text length, so numbers stay aligned.
 const steps = [
   {
     n: '01',
@@ -45,7 +54,7 @@ const steps = [
 ---
 
 <section class="flex flex-col gap-8 border-b border-[#e8e8e8] px-4 py-14 sm:px-7">
-  <div class="flex max-w-[560px] flex-col items-start gap-2.5 text-left sm:mx-auto sm:items-center sm:text-center">
+  <div class="mx-auto flex max-w-[560px] flex-col items-center gap-2.5 text-center">
     <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
       How it works
     </span>

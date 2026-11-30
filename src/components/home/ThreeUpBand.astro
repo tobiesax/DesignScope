@@ -8,13 +8,17 @@ import TextLink from '../shared/TextLink.astro';
 ---
 
 <section class="flex flex-col gap-3 px-4 pb-12 sm:px-7">
-  <div class="bg-paper-muted flex flex-wrap items-center justify-between gap-3 px-5 py-5">
+  <div class="bg-paper-muted flex flex-col items-center justify-center gap-3 px-5 py-5 text-center sm:flex-row sm:flex-wrap sm:justify-between sm:text-left">
     <span class="text-[14px] font-semibold">
       Also serving offices, retail and multi-family work.
     </span>
     <TextLink href="/commercial/" label="Commercial services" />
   </div>
-  <a href="/book/" data-open-booking class="bg-brand flex flex-col gap-2 p-6">
+  <a
+    href="/book/"
+    data-open-booking
+    class="bg-brand flex flex-col items-center gap-2 p-6 text-center sm:items-start sm:text-left"
+  >
     <span class="text-paper text-[17px] font-black">Not sure where to start?</span>
     <span class="text-paper text-[13px] leading-relaxed font-medium">
       A free 45-minute design consultation, at the showroom or at your home.
