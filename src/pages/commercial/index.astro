@@ -22,6 +22,20 @@ const galleryProjects = commercialProjects.map((project) => ({
   ...project,
   img: projectImages[project.img],
 }));
+
+// Small hand-drawn feather-style icons for the "Why work with us" band
+// below (matches the stroke-width/round-cap style already used for the
+// phone/calendar icons in Layout.astro's mobile sticky bar) — keyed by
+// title so a future commercialWhy edit still gets a sensible icon.
+// No new icon-library dependency, same approach as TextLink.astro's
+// inline chevron.
+const commercialWhyIcons: Record<string, string> = {
+  'One project manager': '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>',
+  'After-hours work': '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+  'Licensed & insured': '<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/>',
+  '24/7 emergency cover':
+    '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
+};
 ---
 
 <Layout
@@ -135,14 +149,26 @@ const galleryProjects = commercialProjects.map((project) => ({
     <p class="text-ink-soft max-w-2xl text-sm leading-relaxed">{whenYouNeedThis.closing}</p>
   </section>
 
-  <section
-    data-dark-section
-    class="bg-dark text-paper flex flex-col gap-6.5 px-4 py-13 sm:px-7"
-  >
+  <section data-dark-section class="bg-dark text-paper flex flex-col gap-6.5 px-4 py-13 sm:px-7">
     <div class="grid gap-6.5 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
       {commercialWhy.map((w) => (
         <div class="border-brand flex flex-col gap-2 border-t-2 pt-4">
-          <span class="text-[15px] font-extrabold">{w.t}</span>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[15px] font-extrabold">{w.t}</span>
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="text-brand flex-shrink-0"
+              set:html={commercialWhyIcons[w.t] ?? ''}
+            />
+          </div>
           <span class="text-on-dark-muted text-[12.5px] leading-relaxed">{w.b}</span>
         </div>
       ))}
