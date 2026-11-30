@@ -2,11 +2,11 @@
 // Matches the GrowthOS design handoff's "Global components → Footer"
 // exactly: 5 columns, a bottom bar, then a credentials strip.
 //
-// Centered as an experiment (2026-11-30, Tobi's request, inspired by a
-// reference site's centered section-break style) — every column's own
-// content center-aligned, columns themselves still laid out side by
-// side in the same grid. Easy to revert to left-aligned if it doesn't
-// suit the rest of the site.
+// Centering experiment (2026-11-30, inspired by a reference site's
+// centered section-break style) rolled back on desktop at Tobi's
+// request — left-aligned again from sm: up, same as before the
+// experiment. Still centered on mobile, extending the "Visit" column's
+// pre-existing mobile-centered treatment to every column.
 import Logo from './Logo.astro';
 import { business } from '../data/business';
 
@@ -26,15 +26,15 @@ const townLinks = business.townPages.map((name) => ({
 ---
 
 <footer class="bg-dark-deep text-paper flex flex-col gap-6.5 px-4 py-10 pb-5 sm:px-7">
-  <div class="grid grid-cols-1 justify-items-center gap-6 text-center sm:[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]">
-    <div class="flex flex-col items-center gap-2.5">
+  <div class="grid grid-cols-1 justify-items-center gap-6 text-center sm:justify-items-start sm:text-left sm:[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]">
+    <div class="flex flex-col items-center gap-2.5 sm:items-start">
       <Logo heightPx={34} />
       <span class="text-on-dark-muted text-xs leading-relaxed">
         Family-owned design and construction since {business.foundedYear}.
       </span>
     </div>
 
-    <div class="flex flex-col items-center gap-2 text-[12.5px]">
+    <div class="flex flex-col items-center gap-2 text-[12.5px] sm:items-start">
       <span class="text-brand mb-1 text-[9.5px] font-bold tracking-[0.25em] uppercase">
         Remodeling
       </span>
@@ -68,7 +68,7 @@ const townLinks = business.townPages.map((name) => ({
       </a>
     </div>
 
-    <div class="flex flex-col items-center gap-2 text-[12.5px]">
+    <div class="flex flex-col items-center gap-2 text-[12.5px] sm:items-start">
       <a href="/areas/" class="text-brand mb-1 text-[9.5px] font-bold tracking-[0.25em] uppercase">
         Service area
       </a>
@@ -79,7 +79,7 @@ const townLinks = business.townPages.map((name) => ({
       ))}
     </div>
 
-    <div class="flex flex-col items-center gap-2 text-[12.5px]">
+    <div class="flex flex-col items-center gap-2 text-[12.5px] sm:items-start">
       <span class="text-red-on-dark mb-1 text-[9.5px] font-bold tracking-[0.25em] uppercase">
         Restoration 24/7
       </span>
@@ -94,12 +94,12 @@ const townLinks = business.townPages.map((name) => ({
       </a>
     </div>
 
-    <!-- Was mobile-only centered (Tobi's request, 2026-11-28) with desktop
-         left-aligned; now centered at every breakpoint as part of the
-         whole-footer centering experiment above. Still combines the
+    <!-- Mobile-centered (Tobi's request, 2026-11-28), desktop left-aligned
+         — back to this split now that the whole-footer centering
+         experiment above is rolled back on desktop. Still combines the
          address and hours into one flowing line on desktop (also Tobi's
          request). -->
-    <address class="flex flex-col items-center gap-2 text-center text-[12.5px] leading-relaxed not-italic">
+    <address class="flex flex-col items-center gap-2 text-center text-[12.5px] leading-relaxed not-italic sm:items-start sm:text-left">
       <span class="text-brand mb-1 text-[9.5px] font-bold tracking-[0.25em] uppercase">Visit</span>
       <span class="sm:hidden">
         {business.showroom.streetAddress}, {business.showroom.city}, {business.showroom.state}{' '}
@@ -121,7 +121,7 @@ const townLinks = business.townPages.map((name) => ({
     </address>
   </div>
 
-  <div class="border-[#2a2a2a] text-on-dark-muted flex flex-col flex-wrap items-center justify-center gap-3 border-t pt-3.5 text-center text-[11px]">
+  <div class="border-[#2a2a2a] text-on-dark-muted flex flex-col flex-wrap items-center justify-center gap-3 border-t pt-3.5 text-center text-[11px] sm:flex-row sm:justify-between sm:text-left">
     <span>
       © {year} {business.legalName} ·{' '}
       {business.hicRegistrationNumber ? (
@@ -130,7 +130,7 @@ const townLinks = business.townPages.map((name) => ({
         <span class="text-red-on-dark font-bold">CT HIC reg. # (to add)</span>
       )}
     </span>
-    <div class="flex flex-wrap justify-center gap-3.5">
+    <div class="flex flex-wrap justify-center gap-3.5 sm:justify-start">
       {socialLinks.map((social) => (
         <a href={social.href} class="hover:text-brand" target="_blank" rel="noopener noreferrer">
           {social.label}
@@ -157,7 +157,7 @@ const townLinks = business.townPages.map((name) => ({
        Desktop keeps them — there's room, and the credentials still carry
        elsewhere on mobile (the home page trust-badge marquee, individual
        service pages). -->
-  <div class="hidden flex-wrap justify-center gap-1.5 sm:flex">
+  <div class="hidden flex-wrap gap-1.5 sm:flex">
     {business.credentials.map((c) => (
       <span class="border-[#2a2a2a] text-on-dark-muted border px-2.5 py-1.5 text-[10.5px] font-bold">
         {c.title} · {c.sub}
