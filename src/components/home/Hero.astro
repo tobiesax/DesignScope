@@ -72,7 +72,11 @@ const slides = [
 >
   {slides.map((slide, i) => (
     <div
-      class:list={['hero-slide absolute inset-0', i % 2 === 0 ? 'ken-0' : 'ken-1', i === 0 && 'is-active']}
+      class:list={[
+        'hero-slide absolute inset-0',
+        i % 2 === 0 ? 'ken-0' : 'ken-1',
+        i === 0 && 'is-active',
+      ]}
       data-index={i}
     >
       <Image
@@ -112,8 +116,8 @@ const slides = [
       class="max-w-md text-[15px] leading-relaxed font-medium text-[#ededed]"
       style="text-shadow: 0 1px 12px rgba(0,0,0,0.5);"
     >
-      Family-owned in Connecticut since 2016, with free design consultations and free,
-      no-obligation quotes.
+      Family-owned in Connecticut since 2016, with free design consultations and free, no-obligation
+      quotes.
     </span>
     <div class="flex flex-wrap gap-2">
       <!-- Hidden on mobile only: Layout.astro's sticky bottom bar already
@@ -167,7 +171,9 @@ const slides = [
       <span>Get inspired</span>
       <span id="hero-featured-index">01 / {String(slides.length).padStart(2, '0')}</span>
     </div>
-    <span id="hero-featured-title" class="text-[15px] font-extrabold">{slides[0].category}</span>
+    <span id="hero-featured-title" class="text-[15px] font-extrabold">
+      {slides[0].category}
+    </span>
     <a
       id="hero-featured-link"
       href={slides[0].href}
@@ -178,7 +184,11 @@ const slides = [
   </div>
 </section>
 
-<script define:vars={{ slideData: slides.map((s) => ({ category: s.category, cta: s.cta, href: s.href })) }}>
+<script
+  define:vars={{
+    slideData: slides.map((s) => ({ category: s.category, cta: s.cta, href: s.href })),
+  }}
+>
   const root = document.getElementById('hero-slideshow');
   const scrollCue = document.getElementById('hero-scroll-cue');
   const featuredIndex = document.getElementById('hero-featured-index');

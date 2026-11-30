@@ -57,7 +57,11 @@ const sampleAggregateRating = await getReviewsSettings();
 
     <div class="flex items-center justify-between gap-3">
       <div class="flex min-w-0 flex-1 items-center overflow-hidden">
-        <span id="review-counter" aria-live="polite" class="text-on-dark-muted text-[13px] font-bold sm:hidden">
+        <span
+          id="review-counter"
+          aria-live="polite"
+          class="text-on-dark-muted text-[13px] font-bold sm:hidden"
+        >
           1 / {sampleReviews.length}
         </span>
         <div id="review-dots" class="hidden min-w-0 flex-1 gap-1.5 overflow-hidden sm:flex">
@@ -172,9 +176,12 @@ const sampleAggregateRating = await getReviewsSettings();
     // whenever the carousel isn't visible, same as those two.
     let offscreen = true;
     if ('IntersectionObserver' in window) {
-      const visibilityIo = new IntersectionObserver(([entry]) => (offscreen = !entry.isIntersecting), {
-        threshold: 0,
-      });
+      const visibilityIo = new IntersectionObserver(
+        ([entry]) => (offscreen = !entry.isIntersecting),
+        {
+          threshold: 0,
+        },
+      );
       visibilityIo.observe(track);
     } else {
       offscreen = false;

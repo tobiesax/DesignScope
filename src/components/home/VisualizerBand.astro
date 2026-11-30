@@ -142,45 +142,46 @@ const { variant = 'full' } = Astro.props;
         Want to see this in your own kitchen? Try the visualizer.
       </span>
     </div>
-    <a href="/visualize/" class="bg-ink text-paper flex-shrink-0 px-4.5 py-3 text-[13px] font-extrabold">
+    <a
+      href="/visualize/"
+      class="bg-ink text-paper flex-shrink-0 px-4.5 py-3 text-[13px] font-extrabold"
+    >
       Try it free →
     </a>
   </section>
 )}
 
-{variant === 'full' && (
-  <style>
-    /* Loops: capture screen visible 0–45%, crossfades out 45–55%, options
-       screen takes over 55–100% (then wraps). prefers-reduced-motion's
-       blanket override (global.css) forces iteration-count:1, so a
-       reduced-motion visitor's animation plays once and stops on each
-       keyframe's final value — screen 1 ends hidden, screen 2 ends shown,
-       landing on a single static "3 options" frame rather than looping. */
-    .viz-phone-screen {
-      animation: viz-phone-fade-1 7s ease-in-out infinite;
+{variant === 'full' && <style>
+  /* Loops: capture screen visible 0–45%, crossfades out 45–55%, options
+     screen takes over 55–100% (then wraps). prefers-reduced-motion's
+     blanket override (global.css) forces iteration-count:1, so a
+     reduced-motion visitor's animation plays once and stops on each
+     keyframe's final value — screen 1 ends hidden, screen 2 ends shown,
+     landing on a single static "3 options" frame rather than looping. */
+  .viz-phone-screen {
+    animation: viz-phone-fade-1 7s ease-in-out infinite;
+  }
+  .viz-phone-screen-2 {
+    animation: viz-phone-fade-2 7s ease-in-out infinite;
+  }
+  @keyframes viz-phone-fade-1 {
+    0%,
+    45% {
+      opacity: 1;
     }
-    .viz-phone-screen-2 {
-      animation: viz-phone-fade-2 7s ease-in-out infinite;
+    55%,
+    100% {
+      opacity: 0;
     }
-    @keyframes viz-phone-fade-1 {
-      0%,
-      45% {
-        opacity: 1;
-      }
-      55%,
-      100% {
-        opacity: 0;
-      }
+  }
+  @keyframes viz-phone-fade-2 {
+    0%,
+    45% {
+      opacity: 0;
     }
-    @keyframes viz-phone-fade-2 {
-      0%,
-      45% {
-        opacity: 0;
-      }
-      55%,
-      100% {
-        opacity: 1;
-      }
+    55%,
+    100% {
+      opacity: 1;
     }
-  </style>
-)}
+  }
+</style>}
