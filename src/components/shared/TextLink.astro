@@ -1,0 +1,35 @@
+---
+// Single text-link style for the whole site (LANDING-MOBILE-CLEANUP.md
+// 2.7) — replaces the mix of bold orange "Read more →", underlined "All
+// projects →", plain arrows and boxed buttons with one component. The
+// label always names the destination; no "Read more" anywhere.
+interface Props {
+  href: string;
+  label: string;
+  tone?: 'dark' | 'light';
+}
+const { href, label, tone = 'dark' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'group inline-flex min-h-11 items-center gap-2 text-[13px] font-extrabold tracking-[0.08em] uppercase',
+    tone === 'dark' ? 'text-ink' : 'text-paper',
+  ]}
+>
+  <span class="border-brand border-b-2 pb-0.5">{label}</span>
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    class="transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1"
+    ><path d="m9 6 6 6-6 6" /></svg
+  >
+</a>

@@ -1,68 +1,63 @@
 ---
-// "Recent work" — 3 featured projects spanning categories, matching the
-// handoff's home page section. The full filterable gallery lives on
-// /projects/; this is just a teaser.
+// Three service blocks (LANDING-MOBILE-CLEANUP.md 2.2) — replaces the old
+// single "Recent work" teaser grid + its own "Book a showroom visit"
+// strip (that strip is dropped here per 2.6: ShowroomBlock already has
+// the same button, so it only appears once on the page).
+//
+// Each block's H2 and paragraph are lifted verbatim from that service's
+// own hero copy (src/data/services.ts heroHeadline / first sentence of
+// heroSubcopy) — not invented copy, same grounding rule as those pages.
 import { Image } from 'astro:assets';
 import { mockProjects, categoryHref } from '../../data/home';
 import { mockupImages } from '../../data/mockup-images';
+import { kitchens, bathrooms, homeRenovations } from '../../data/services';
+import TextLink from '../shared/TextLink.astro';
 
 const resolveImage = (img: string | ImageMetadata) =>
   typeof img === 'string' ? mockupImages[img as keyof typeof mockupImages] : img;
 
 const byCat = (cat: string) => mockProjects.find((p) => p.cat === cat);
-const featured = [byCat('Kitchens'), byCat('Bathrooms'), byCat('Home renovations')].filter(
-  (p): p is NonNullable<typeof p> => !!p,
-);
+const firstSentence = (s: string) => s.split(/(?<=[.!?])\s+/)[0];
+
+const blocks = [
+  { cat: 'Kitchens', service: kitchens, cta: 'Explore kitchen remodels' },
+  { cat: 'Bathrooms', service: bathrooms, cta: 'Explore bathroom remodels' },
+  { cat: 'Home renovations', service: homeRenovations, cta: 'Explore home renovations' },
+]
+  .map(({ cat, service, cta }) => {
+    const project = byCat(cat);
+    if (!project) return null;
+    return {
+      cat,
+      img: resolveImage(project.img),
+      title: project.title,
+      h2: service.heroHeadline,
+      p: firstSentence(service.heroSubcopy),
+      href: categoryHref[cat] ?? '/projects/',
+      cta,
+    };
+  })
+  .filter((b): b is NonNullable<typeof b> => !!b);
 ---
 
-<section class="flex flex-col gap-5.5 px-4 py-14 sm:px-7">
-  <div class="flex flex-wrap items-end justify-between gap-4">
-    <div class="flex flex-col gap-2">
-      <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
-        Recent work
-      </span>
-      <h2 class="text-[26px] font-black tracking-tight sm:text-[34px]">
-        Real projects, real towns
-      </h2>
+<section aria-label="Explore our work by project type" class="flex flex-col px-4 sm:grid sm:grid-cols-3 sm:gap-6 sm:px-7 sm:py-14">
+  {blocks.map((block) => (
+    <div class="flex flex-col gap-3 py-12 sm:py-0">
+      <Image
+        src={block.img}
+        alt={block.title}
+        widths={[400, 600, 800]}
+        sizes="(min-width: 640px) 33vw, 100vw"
+        class="aspect-[4/3] w-full object-cover"
+      />
+      <div class="flex flex-col gap-2">
+        <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
+          {block.cat}
+        </span>
+        <h2 class="text-[22px] font-black tracking-tight">{block.h2}</h2>
+        <p class="text-ink-soft max-w-xl text-base leading-relaxed">{block.p}</p>
+        <TextLink href={block.href} label={block.cta} />
+      </div>
     </div>
-    <a href="/projects/" class="border-brand border-b-2 pb-0.5 text-[13px] font-extrabold">
-      All projects →
-    </a>
-  </div>
-
-  <div class="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
-    {featured.map((project) => (
-      <a
-        href={categoryHref[project.cat] ?? '/projects/'}
-        class="card-hover bg-paper-muted flex flex-col overflow-hidden"
-      >
-        <Image
-          src={resolveImage(project.img)}
-          alt={project.title}
-          class="h-[220px] w-full object-cover"
-        />
-        <div class="flex flex-col gap-1 px-4 py-3.5">
-          <span class="text-[14.5px] font-extrabold">{project.title}</span>
-          <span class="text-muted text-[11.5px] font-semibold">
-            {project.town ? `${project.town} · ` : ''}
-            {project.cat}
-          </span>
-        </div>
-      </a>
-    ))}
-  </div>
-
-  <div class="bg-paper-muted flex flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-7">
-    <span class="text-[14px] font-semibold">
-      See finishes like these in person, free, no pressure.
-    </span>
-    <a
-      href="/book/"
-      data-open-booking
-      data-booking-preset={JSON.stringify({ where: 'At the showroom' })}
-      class="bg-brand text-ink flex-shrink-0 px-5 py-3 text-[13px] font-extrabold"
-    >
-      Book a showroom visit →
-    </a>
-  </div>
+  ))}
 </section>
