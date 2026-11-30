@@ -111,9 +111,14 @@ const quickReplies = [
   if (widget && panel && toggle && closeBtn && messages) {
     let opened = false;
     let scrolled = false;
+    let scrolling = false;
 
     const updateVisibility = () => {
-      widget.hidden = !(opened || scrolled);
+      // While actively scrolling, hide the floating launcher (not when
+      // `opened` — a chat the visitor deliberately opened stays up through
+      // a scroll gesture) so a fixed bottom-right button doesn't sit over
+      // whatever's passing underneath it mid-scroll.
+      widget.hidden = !(opened || (scrolled && !scrolling));
     };
 
     // Reveal once the page's hero has scrolled out of view, rather than a
@@ -144,6 +149,23 @@ const quickReplies = [
       };
       window.addEventListener('scroll', onScroll, { passive: true });
     }
+
+    let scrollSettleTimer = null;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrolling) {
+          scrolling = true;
+          updateVisibility();
+        }
+        if (scrollSettleTimer) clearTimeout(scrollSettleTimer);
+        scrollSettleTimer = setTimeout(() => {
+          scrolling = false;
+          updateVisibility();
+        }, 300);
+      },
+      { passive: true },
+    );
 
     const setOpen = (open) => {
       opened = open;
