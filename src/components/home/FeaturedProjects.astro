@@ -40,9 +40,9 @@ const blocks = [
   .filter((b): b is NonNullable<typeof b> => !!b);
 ---
 
-<section aria-label="Explore our work by project type" class="flex flex-col px-4 sm:grid sm:grid-cols-3 sm:gap-6 sm:px-7 sm:py-14">
+<section aria-label="Explore our work by project type" class="flex flex-col gap-12 px-4 py-14 sm:grid sm:grid-cols-3 sm:gap-6 sm:px-7">
   {blocks.map((block) => (
-    <div class="flex flex-col gap-3 py-14 sm:py-0">
+    <div class="flex flex-col gap-3">
       <Image
         src={block.img}
         alt={block.title}
