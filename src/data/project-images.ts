@@ -49,6 +49,16 @@ import commercial2 from '../assets/projects/commercial/gallery-02.jpg';
 import commercial3 from '../assets/projects/commercial/gallery-03.jpg';
 import commercial4 from '../assets/projects/commercial/gallery-04.jpg';
 import commercial5 from '../assets/projects/commercial/gallery-05.jpg';
+// commercial6/7 added 2026-11-30 (Tobi's request, 4→6 photo gallery) —
+// from the same verified "commercial-services-gallery" crawl as 1-5
+// above, just not previously imported (that set has 10 numbered shots
+// total; only 5 were picked at the time). These two are the comment
+// above's "second break room" (dark cabinetry, striped tile
+// backsplash) — the handwritten "Dishwasher Out of Order" sign
+// referenced above is visible in commercial6, confirming it's the
+// same verified real set, not a new/different source.
+import commercial6 from '../assets/projects/commercial/gallery-06.jpg';
+import commercial7 from '../assets/projects/commercial/gallery-07.jpg';
 
 // Scraped 2026-11-17 from the live site's own `/residential-services` PAGE
 // (not its `/gallery` page's "residential-services-gallery" image set,
@@ -122,6 +132,8 @@ export const projectImages = {
   commercial3,
   commercial4,
   commercial5,
+  commercial6,
+  commercial7,
   'home-reno-1': homeReno1,
   'home-reno-2': homeReno2,
   'home-reno-3': homeReno3,
@@ -136,7 +148,11 @@ export const projectImages = {
 // Short, honest titles distilled from the live site's own alt text —
 // nothing invented. No `town` field: unknown, don't guess.
 export const kitchenProjects = [
-  { id: 'kitchen-1', title: 'Dark cabinetry kitchen with white-topped island', img: 'kitchen1' as const },
+  {
+    id: 'kitchen-1',
+    title: 'Dark cabinetry kitchen with white-topped island',
+    img: 'kitchen1' as const,
+  },
   { id: 'kitchen-3', title: 'Open-plan kitchen and bar seating', img: 'kitchen3' as const },
   { id: 'kitchen-5', title: 'White kitchen with stainless refrigerator', img: 'kitchen5' as const },
   { id: 'kitchen-6', title: 'White kitchen with built-in ovens', img: 'kitchen6' as const },
@@ -149,14 +165,32 @@ export const kitchenProjects = [
 // each, kitchen5/kitchen-hero — note kitchen5 still has the fridge's
 // protective plastic film on, i.e. very freshly installed).
 export const kitchenGalleryPhotos = [
-  { src: projectImages.kitchen6, alt: 'White kitchen with built-in ovens and yellow dining area beyond' },
-  { src: projectImages['bar-kitchen-wide'], alt: 'Open-concept kitchen with gray cabinetry, island and bar seating' },
+  {
+    src: projectImages.kitchen6,
+    alt: 'White kitchen with built-in ovens and yellow dining area beyond',
+  },
+  {
+    src: projectImages['bar-kitchen-wide'],
+    alt: 'Open-concept kitchen with gray cabinetry, island and bar seating',
+  },
   { src: projectImages['kitchen-hero'], alt: 'White kitchen with blue subway tile backsplash' },
-  { src: projectImages['bar-kitchen-range'], alt: 'Gray kitchen range wall with dark glossy cabinetry' },
+  {
+    src: projectImages['bar-kitchen-range'],
+    alt: 'Gray kitchen range wall with dark glossy cabinetry',
+  },
   { src: projectImages.kitchen3, alt: 'Open-plan kitchen and bar seating' },
-  { src: projectImages['bar-kitchen-island'], alt: 'Kitchen island with pendant lighting and bar stools' },
-  { src: projectImages.kitchen1, alt: 'Dark cabinetry kitchen with a white-topped island and bar seating' },
-  { src: projectImages['bar-kitchen-wine-nook'], alt: 'Built-in wine fridge and coffee station nook' },
+  {
+    src: projectImages['bar-kitchen-island'],
+    alt: 'Kitchen island with pendant lighting and bar stools',
+  },
+  {
+    src: projectImages.kitchen1,
+    alt: 'Dark cabinetry kitchen with a white-topped island and bar seating',
+  },
+  {
+    src: projectImages['bar-kitchen-wine-nook'],
+    alt: 'Built-in wine fridge and coffee station nook',
+  },
   { src: projectImages.kitchen5, alt: 'White kitchen with stainless refrigerator' },
 ];
 
@@ -171,10 +205,26 @@ export const bathroomProjects = [
 
 // No town is known for these either (same reasoning as kitchens/bathrooms above).
 export const homeRenovationProjects = [
-  { id: 'home-reno-1', title: 'Home exterior, framing and siding underway', img: 'home-reno-1' as const },
-  { id: 'home-reno-2', title: 'Finished basement with fireplace and built-ins', img: 'home-reno-2' as const },
-  { id: 'home-reno-3', title: 'Open-concept living and dining renovation', img: 'home-reno-3' as const },
-  { id: 'home-reno-4', title: 'Finished basement with laundry and half bath', img: 'home-reno-4' as const },
+  {
+    id: 'home-reno-1',
+    title: 'Home exterior, framing and siding underway',
+    img: 'home-reno-1' as const,
+  },
+  {
+    id: 'home-reno-2',
+    title: 'Finished basement with fireplace and built-ins',
+    img: 'home-reno-2' as const,
+  },
+  {
+    id: 'home-reno-3',
+    title: 'Open-concept living and dining renovation',
+    img: 'home-reno-3' as const,
+  },
+  {
+    id: 'home-reno-4',
+    title: 'Finished basement with laundry and half bath',
+    img: 'home-reno-4' as const,
+  },
 ];
 
 // No town is known for these either (same reasoning as kitchens/bathrooms above).
@@ -185,4 +235,10 @@ export const commercialProjects = [
   { id: 'commercial-3', title: 'Office kitchenette, red cabinetry', img: 'commercial3' as const },
   { id: 'commercial-4', title: 'Office kitchenette, tile backsplash', img: 'commercial4' as const },
   { id: 'commercial-5', title: 'Office kitchenette, wide view', img: 'commercial5' as const },
+  {
+    id: 'commercial-6',
+    title: 'Break room, dark cabinetry and striped tile',
+    img: 'commercial6' as const,
+  },
+  { id: 'commercial-7', title: 'Break room, wide view', img: 'commercial7' as const },
 ];
