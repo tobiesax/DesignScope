@@ -7,6 +7,8 @@
 // Each block's H2 and paragraph are lifted verbatim from that service's
 // own hero copy (src/data/services.ts heroHeadline / first sentence of
 // heroSubcopy) — not invented copy, same grounding rule as those pages.
+// Home renovations overrides both: its category's first project photo
+// doesn't match that service page's own hero copy (see below).
 import { Image } from 'astro:assets';
 import { mockProjects, categoryHref } from '../../data/home';
 import { mockupImages } from '../../data/mockup-images';
@@ -29,21 +31,22 @@ const blocks = [
     // byCat() below picks the category's first project photo, which for
     // Home renovations is an exterior mid-construction shot (framing,
     // siding), not an interior "living space" — the service page's own
-    // heroSubcopy sentence was written for its different, interior hero
-    // photo, so reusing it here read as a mismatch. This is grounded in
-    // the same confirmed "one team" fact as homeRenovations.intro, just
-    // phrased to fit what this specific photo shows.
+    // heroHeadline/heroSubcopy were written for its different, interior
+    // hero photo (home-reno-3), so reusing them here read as a mismatch.
+    // Both overridden for this block only; the service page itself is
+    // untouched and still correctly paired with its own photo.
+    h2: 'Quality Construction, Inside and Out',
     p: 'From framing and siding to the finished room, one team sees your renovation through start to finish.',
   },
 ]
-  .map(({ cat, service, cta, p }) => {
+  .map(({ cat, service, cta, h2, p }) => {
     const project = byCat(cat);
     if (!project) return null;
     return {
       cat,
       img: resolveImage(project.img),
       title: project.title,
-      h2: service.heroHeadline,
+      h2: h2 ?? service.heroHeadline,
       p: p ?? firstSentence(service.heroSubcopy),
       href: categoryHref[cat] ?? '/projects/',
       cta,
