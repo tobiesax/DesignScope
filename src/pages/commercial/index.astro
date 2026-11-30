@@ -130,8 +130,14 @@ const sectorIcons: Record<string, string> = {
     </details>
   </section>
 
-  <section class="border-border-soft grid gap-7 border-t px-4 py-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
-    <div class="flex flex-col gap-3">
+  <!-- Redesigned 2026-11-30 at Tobi's request, from a layout preview built
+       with a reference site's alternating photo+text pattern applied to
+       Design Scope's own brand tokens: each list now sits beside a real
+       project photo instead of as a text-only two-column grid. Sides
+       alternate (renovations: text left/photo right; restorations: photo
+       left/text right) via sm:order. -->
+  <section class="border-border-soft grid items-center gap-8 border-t px-4 py-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
+    <div class="flex flex-col gap-3 sm:order-2">
       <h3 class="text-xl font-black tracking-tight">{commercial.renovations.heading}</h3>
       <p class="text-ink-soft text-sm leading-relaxed">{commercial.renovations.body}</p>
       <div class="flex flex-col">
@@ -156,6 +162,23 @@ const sectorIcons: Record<string, string> = {
         ))}
       </div>
     </div>
+    <Image
+      src={projectImages.commercial6}
+      alt="Break room, dark cabinetry and striped tile"
+      widths={[400, 600, 800]}
+      sizes="(min-width: 640px) 50vw, 100vw"
+      class="aspect-[4/3] w-full object-cover sm:order-1"
+    />
+  </section>
+
+  <section class="grid items-center gap-8 px-4 py-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
+    <Image
+      src={projectImages['restoration-rebuild-1']}
+      alt="Rebuilt and finished office space after a Design Scope commercial renovation"
+      widths={[400, 600, 800]}
+      sizes="(min-width: 640px) 50vw, 100vw"
+      class="aspect-[4/3] w-full object-cover"
+    />
     <div class="flex flex-col gap-3">
       <h3 class="text-xl font-black tracking-tight">{commercial.restorations.heading}</h3>
       <p class="text-ink-soft text-sm leading-relaxed">{commercial.restorations.body}</p>
