@@ -29,16 +29,17 @@ export const commercial = {
   renovations: {
     heading: 'Commercial renovations',
     body: 'Modernizing your space can improve how your team works and how customers experience your business. We handle office reconfigurations, retail updates, restaurant buildouts and medical facility improvements, starting with a complimentary design consultation to define your vision, operational needs and budget.',
+    // Trimmed from 9 to 6 (2026-11-30, Tobi's request) to match the
+    // restorations list's length for a more even two-column layout — all
+    // 6 are still real services from the live site's own page, nothing
+    // invented, just a shorter curated list.
     services: [
       'Office and workspace renovations',
-      'Office breakroom and partition installations',
       'Retail store updates and remodels',
       'Restaurant and hospitality renovations',
       'Medical facility improvements',
       'Building facade upgrades',
       'ADA compliance modifications',
-      'Energy-efficient system installations',
-      'Interior layout reconfiguration',
     ],
   },
   restorations: {
