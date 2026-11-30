@@ -51,7 +51,11 @@ export const business = {
       firstName: 'Stephen',
       lastName: 'Elegbede',
       role: 'Member, Interior Design Specialist & Master Craftsman',
-      bio: "Stephen brings over 25 years of design and construction experience to the Farmington Valley. Holding a Master's Degree in Interior Design, he combines architectural aesthetics, spatial planning and fine carpentry to bridge the gap between concept drawings and hands-on site execution. Since co-founding Design Scope in 2016, Stephen has led the company's growth into a full kitchen and bathroom remodeling business, including the opening of its fully equipped showroom, where clients can explore material samples, cabinetry and hardware finishes alongside the design team.",
+      // "architectural" dropped from this bio 2026-11-30 at Tobi's request —
+      // Connecticut restricts that word (and "architect") to state-licensed
+      // architects (Conn. Gen. Stat. § 20-288), which Design Scope doesn't
+      // hold. "Design sensibility" keeps the same meaning without the term.
+      bio: "Stephen brings over 25 years of design and construction experience to the Farmington Valley. Holding a Master's Degree in Interior Design, he combines design sensibility, spatial planning and fine carpentry to bridge the gap between concept drawings and hands-on site execution. Since co-founding Design Scope in 2016, Stephen has led the company's growth into a full kitchen and bathroom remodeling business, including the opening of its fully equipped showroom, where clients can explore material samples, cabinetry and hardware finishes alongside the design team.",
     },
   },
 
@@ -221,7 +225,8 @@ export const business = {
   // 2026-11-24 — see CONTENT_GAPS.md for the caveat that this can't be verified by an
   // automated fetch (it's a JS-only Google Search URL), but works fine for a real visitor.
   googleReviewUrl:
-    'https://www.google.com/search?q=Design+Scope,+LLC.&stick=H4sIAAAAAAAA_-NgU1I1qLCwTDUzNTVOtbRMtDBMMTC2AgqlppqkGZgkmRgBWcnJBotYhVxSizPT8xSCk_MLUnUUfHyc9QBEorE1PgAAAA&hl=en' as string | null,
+    'https://www.google.com/search?q=Design+Scope,+LLC.&stick=H4sIAAAAAAAA_-NgU1I1qLCwTDUzNTVOtbRMtDBMMTC2AgqlppqkGZgkmRgBWcnJBotYhVxSizPT8xSCk_MLUnUUfHyc9QBEorE1PgAAAA&hl=en' as
+      string | null,
 
   // Google's own "Write a review" deep link (the `#lrd=<feature id>,3` fragment is what
   // Google's knowledge-panel "Write a review" button itself generates). The feature id
@@ -229,7 +234,8 @@ export const business = {
   // param of the googleReviewUrl link above — it's the same business, just the compose
   // action instead of the reviews list. Same automated-fetch caveat as googleReviewUrl.
   googleWriteReviewUrl:
-    'https://www.google.com/search?q=Design+Scope,+LLC.&lrd=0x89e6553e99a81d03:0x8ee4f04b428eecc0,3#lrd=0x89e6553e99a81d03:0x8ee4f04b428eecc0,3' as string | null,
+    'https://www.google.com/search?q=Design+Scope,+LLC.&lrd=0x89e6553e99a81d03:0x8ee4f04b428eecc0,3#lrd=0x89e6553e99a81d03:0x8ee4f04b428eecc0,3' as
+      string | null,
 
   services: {
     residential: [
@@ -280,7 +286,7 @@ export type Business = typeof business;
 // consent on submit (src/lib/lead.ts). Don't paraphrase per-form; carriers
 // want the shown text to match what's on file.
 export const smsConsentText =
-  "I agree to receive text messages from Design Scope LLC about my enquiry, appointments, project updates and occasional offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our Privacy Policy and Terms.";
+  'I agree to receive text messages from Design Scope LLC about my enquiry, appointments, project updates and occasional offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our Privacy Policy and Terms.';
 
 // Centralized so every form offers the same choices (previously
 // EnquiryForm.astro and BookingModal.astro each had their own inline
