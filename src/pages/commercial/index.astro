@@ -215,10 +215,23 @@ const sectorIcons: Record<string, string> = {
       <h2 class="text-2xl font-black tracking-tight sm:text-[28px]">{whenYouNeedThis.heading}</h2>
       <p class="text-ink-soft max-w-2xl text-sm leading-relaxed">{whenYouNeedThis.intro}</p>
     </div>
-    <div class="grid gap-2 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
+    <div class="grid gap-x-8 gap-y-1 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
       {whenYouNeedThis.triggers.map((t) => (
-        <div class="flex items-start gap-2.5 bg-white px-4 py-3 text-sm leading-relaxed">
-          <span class="bg-brand mt-1.5 h-2 w-2 flex-shrink-0 rotate-45"></span>
+        <div class="flex items-start gap-2.5 py-2 text-sm leading-relaxed">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="text-brand-dark mt-1 flex-shrink-0"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
           <span class="font-semibold">{t}</span>
         </div>
       ))}
