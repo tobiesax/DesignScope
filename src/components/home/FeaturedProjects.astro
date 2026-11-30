@@ -22,9 +22,21 @@ const firstSentence = (s: string) => s.split(/(?<=[.!?])\s+/)[0];
 const blocks = [
   { cat: 'Kitchens', service: kitchens, cta: 'Explore kitchen remodels' },
   { cat: 'Bathrooms', service: bathrooms, cta: 'Explore bathroom remodels' },
-  { cat: 'Home renovations', service: homeRenovations, cta: 'Explore home renovations' },
+  {
+    cat: 'Home renovations',
+    service: homeRenovations,
+    cta: 'Explore home renovations',
+    // byCat() below picks the category's first project photo, which for
+    // Home renovations is an exterior mid-construction shot (framing,
+    // siding), not an interior "living space" — the service page's own
+    // heroSubcopy sentence was written for its different, interior hero
+    // photo, so reusing it here read as a mismatch. This is grounded in
+    // the same confirmed "one team" fact as homeRenovations.intro, just
+    // phrased to fit what this specific photo shows.
+    p: 'From framing and siding to the finished room, one team sees your renovation through start to finish.',
+  },
 ]
-  .map(({ cat, service, cta }) => {
+  .map(({ cat, service, cta, p }) => {
     const project = byCat(cat);
     if (!project) return null;
     return {
@@ -32,7 +44,7 @@ const blocks = [
       img: resolveImage(project.img),
       title: project.title,
       h2: service.heroHeadline,
-      p: firstSentence(service.heroSubcopy),
+      p: p ?? firstSentence(service.heroSubcopy),
       href: categoryHref[cat] ?? '/projects/',
       cta,
     };
