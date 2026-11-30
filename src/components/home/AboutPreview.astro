@@ -1,5 +1,6 @@
 ---
 import { business } from '../../data/business';
+import TextLink from '../shared/TextLink.astro';
 
 // Panel: a real ~30s Design Scope promo video Tobi supplied (Vimeo-encoded
 // originally, per its file metadata), public/media/about-intro-video.mp4 —
@@ -27,18 +28,13 @@ import { business } from '../../data/business';
       <h2 class="text-[26px] font-black tracking-tight sm:text-[34px]">
         Family-owned since {business.foundedYear}
       </h2>
-      <p class="text-muted max-w-2xl text-[14.5px] leading-relaxed sm:text-base">
-        Design Scope is a locally and family-owned design and construction company proudly serving
-        the Farmington Valley since 2016. Licensed and insured, we offer an all-in-one solution that
-        blends thoughtful design with expert craftsmanship, creating spaces that are both current
-        and timeless. From our fully equipped kitchen and bathroom showroom to our free design
-        consultations, we make it easy for you to bring your vision to life. Whether your project is
-        large or small, you can expect honest pricing with no hidden fees, clear communication, and
-        quality work backed by a 6-month workmanship warranty.
+      <p class="text-muted max-w-xl text-base leading-relaxed">
+        Family-owned since {business.foundedYear}. Free design consultations, honest pricing,
+        6-month workmanship warranty.
       </p>
-      <a href="/about/" class="text-brand-dark text-[13.5px] font-extrabold">Read more →</a>
+      <TextLink href="/about/" label="Read our story" />
     </div>
-    <div id="home-about-video-wrap" class="bg-ink relative min-h-[260px] overflow-hidden rounded-2xl sm:min-h-[320px]">
+    <div id="home-about-video-wrap" class="bg-ink relative aspect-video overflow-hidden rounded-2xl">
       <button
         type="button"
         id="home-about-video-play"
