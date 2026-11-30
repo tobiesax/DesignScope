@@ -115,14 +115,35 @@ const quickReplies = [
     const updateVisibility = () => {
       widget.hidden = !(opened || scrolled);
     };
-    const onScroll = () => {
-      const v = window.scrollY > 500;
-      if (v !== scrolled) {
-        scrolled = v;
-        updateVisibility();
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Reveal once the page's hero has scrolled out of view, rather than a
+    // fixed pixel threshold — a flat scrollY > 500 could fire while a
+    // taller hero (the home page's is a 560px minimum on mobile) was
+    // still on screen, stacking the launcher over its own content
+    // (LANDING-MOBILE-CLEANUP.md 2.9).
+    const hero = document.querySelector('main > :first-child');
+    if (hero && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          const v = !entry.isIntersecting;
+          if (v !== scrolled) {
+            scrolled = v;
+            updateVisibility();
+          }
+        },
+        { threshold: 0 },
+      );
+      io.observe(hero);
+    } else {
+      const onScroll = () => {
+        const v = window.scrollY > 500;
+        if (v !== scrolled) {
+          scrolled = v;
+          updateVisibility();
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
 
     const setOpen = (open) => {
       opened = open;
