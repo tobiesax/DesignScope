@@ -39,7 +39,16 @@ const blocks = [
     h2: 'Quality Construction, Inside and Out',
     p: 'From framing and siding to the finished room, one team sees your renovation through start to finish.',
   },
-  { cat: 'Commercial', service: commercial, cta: 'Explore commercial projects' },
+  {
+    cat: 'Commercial',
+    service: commercial,
+    cta: 'Explore commercial projects',
+    // commercial.heroSubcopy is one long run-on sentence with no mid-period
+    // (fine for the hero's wider column at /commercial/, too long for this
+    // narrow grid card) — trimmed to the same two clauses, shorter wording,
+    // nothing added.
+    p: 'We renovate offices, retail spaces, restaurants and medical facilities, and restore properties after fire, water or storm damage.',
+  },
 ]
   .map(({ cat, service, cta, h2, p }) => {
     const project = byCat(cat);
