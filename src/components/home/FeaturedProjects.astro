@@ -13,6 +13,7 @@ import { Image } from 'astro:assets';
 import { mockProjects, categoryHref } from '../../data/home';
 import { mockupImages } from '../../data/mockup-images';
 import { kitchens, bathrooms, homeRenovations } from '../../data/services';
+import { commercial } from '../../data/commercial';
 import TextLink from '../shared/TextLink.astro';
 
 const resolveImage = (img: string | ImageMetadata) =>
@@ -38,6 +39,7 @@ const blocks = [
     h2: 'Quality Construction, Inside and Out',
     p: 'From framing and siding to the finished room, one team sees your renovation through start to finish.',
   },
+  { cat: 'Commercial', service: commercial, cta: 'Explore commercial projects' },
 ]
   .map(({ cat, service, cta, h2, p }) => {
     const project = byCat(cat);
@@ -57,7 +59,7 @@ const blocks = [
 
 <section
   aria-label="Explore our work by project type"
-  class="flex flex-col gap-12 px-4 py-14 sm:grid sm:grid-cols-3 sm:gap-6 sm:px-7"
+  class="flex flex-col gap-12 px-4 py-14 sm:grid sm:grid-cols-4 sm:gap-6 sm:px-7"
 >
   {blocks.map((block) => (
     <div class="flex flex-col gap-3">
