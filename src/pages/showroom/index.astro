@@ -104,10 +104,10 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${busin
         Experience inspiration in our showroom
       </h1>
       <p class="text-ink-soft text-[15px] leading-relaxed">
-        Step into the Design Scope showroom and discover a space where ideas come to life,
-        kitchen and bath displays, materials, finishes and design elements that help you visualize
-        the possibilities for your home. Explore at your own pace with walk-ins welcome, or
-        schedule a personalized consultation.
+        Step into the Design Scope showroom and discover a space where ideas come to life, kitchen
+        and bath displays, materials, finishes and design elements that help you visualize the
+        possibilities for your home. Explore at your own pace with walk-ins welcome, or schedule a
+        personalized consultation.
       </p>
       <div class="border-border-soft grid grid-cols-2 gap-3.5 border-t border-b py-4">
         <div class="flex flex-col gap-1">
@@ -148,14 +148,6 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${busin
     </div>
   </section>
 
-  <section class="border-border-soft flex flex-col gap-5.5 border-t px-4 py-13 sm:px-7">
-    <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
-      Inside the showroom
-    </span>
-    <h2 class="text-[26px] font-black tracking-tight sm:text-[34px]">Take a look around</h2>
-    <PhotoGallery photos={showroomGalleryPhotos} id="showroom-gallery" />
-  </section>
-
   <section class="flex flex-col gap-5.5 px-4 py-13 sm:px-7">
     <h2 class="text-[26px] font-black tracking-tight sm:text-[34px]">What you'll find</h2>
     <div class="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(230px,1fr))]">
@@ -172,6 +164,14 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${busin
         </div>
       ))}
     </div>
+  </section>
+
+  <section class="border-border-soft flex flex-col gap-5.5 border-t px-4 py-13 sm:px-7">
+    <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
+      Inside the showroom
+    </span>
+    <h2 class="text-[26px] font-black tracking-tight sm:text-[34px]">Take a look around</h2>
+    <PhotoGallery photos={showroomGalleryPhotos} id="showroom-gallery" />
   </section>
 
   <section class="border-border-soft grid gap-7 border-t px-4 py-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
