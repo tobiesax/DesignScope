@@ -3,22 +3,13 @@ export const commercial = {
   metaDescription:
     'Commercial renovations and restoration for offices, retail, restaurants and medical facilities across Hartford County, Connecticut.',
   heroEyebrow: 'Commercial',
-  heroHeadline: 'Commercial renovation and restoration, built around your business',
-  // Cleaned up 2026-11-30 at Tobi's request — the prior version was one
-  // 26-word run-on sentence listing 5 things with 3 "and"s. Split into
-  // two shorter clauses (renovation work, then restoration work), same
-  // facts, nothing added or dropped.
-  heroSubcopy:
-    'We renovate offices, retail spaces, restaurants and medical facilities, and restore commercial properties after fire, water or storm damage, with minimal disruption to your business.',
-  // Rewritten from copy Tobi supplied (at his request) to fit a commercial
-  // audience specifically and avoid repeating /about/'s own wording —
-  // grounded only in confirmed business.ts facts (founded 2016, licensed
-  // and insured, free consultations, 24-hour quotes, price matching,
-  // permit/insurance help), nothing invented.
+  // Replaced 2026-12-02 with the client's own brief copy.
+  heroHeadline: 'Commercial Design & Construction',
+  heroSubcopy: 'Complete Project Management. From Concept to Completion.',
   introHeading: 'Design and construction, handled start to finish',
   introBody: [
-    'Design Scope, LLC. delivers integrated design and construction services for businesses and property owners across the Farmington Valley. Family-owned since 2016, our licensed and insured team manages every phase of your commercial project, from initial concept through final build, so renovations and restorations stay on schedule with minimal disruption to your operations. No job is too big or too small, and every project gets the same level of care, precision and attention to detail.',
-    'We offer free design consultations, 24-hour quotes with no obligation, and honest pricing with no hidden fees. We honor price matching on comparable written estimates and can assist with permits and insurance paperwork to keep your project moving. Contact us today to schedule a consultation and take the first step toward transforming your space.',
+    "Design Scope LLC provides comprehensive commercial design, construction, renovation, and restoration services throughout the Farmington Valley. Family-owned since 2016, our licensed and insured team manages every stage of your project, from initial design and planning to construction and final completion. Whether you're renovating a commercial space, updating an existing property, or planning a complete transformation, we deliver quality craftsmanship, thoughtful design, and dependable project management with minimal disruption to your operations.",
+    'We offer complimentary design consultations, detailed no-obligation estimates within 24 hours, transparent pricing, and price matching on comparable written proposals. We also assist with required permits and insurance documentation to help keep your project moving smoothly. No project is too large or too small, every project receives our full commitment to quality, precision, and professional service. Contact Design Scope LLC today to schedule your complimentary consultation.',
   ],
   // Lifted from the live site's own /commercial-renovations and
   // /commercial-restorations pages (scraped 2026-11-18) — real services
