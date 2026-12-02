@@ -72,11 +72,10 @@ const services = [
     <div class="relative flex max-w-[620px] flex-col gap-4 px-4 py-12 text-paper sm:px-10 sm:py-16">
       <span class="text-brand text-[10px] font-bold tracking-[0.3em] uppercase">Remodeling</span>
       <h1 class="text-[34px] leading-[1.02] font-black tracking-tight sm:text-[52px]">
-        Kitchens, bathrooms and home renovations
+        Kitchen &amp; Bathroom Design &amp; Remodeling
       </h1>
-      <p class="text-on-dark text-[15px] leading-relaxed">
-        Free design consultation, a written quote within 24 hours, and one team handling design
-        through construction. Pick a room to see our process and recent work.
+      <p class="text-on-dark text-[15px] font-bold leading-relaxed">
+        Thoughtfully Designed. Expertly Built.
       </p>
       <div class="flex flex-wrap gap-2.5">
         <a
@@ -96,25 +95,44 @@ const services = [
     </div>
   </section>
 
-  <!-- Expanded 2026-11-28 at Tobi's request ("page looks lean, not
-       information rich") for SEO/GEO depth — grounded only in facts
-       already confirmed in business.ts: the service-area towns,
-       HBRA/KBIS membership, the showroom, price matching, "our own
-       crews" and the 6-month warranty. Nothing new invented. -->
+  <!-- Replaced 2026-12-02 with the client's own brief copy (the "short"
+       version he flagged as the keeper, over a longer draft he marked
+       "too long") — supersedes the 2026-11-28 SEO paragraph below it. -->
   <section class="flex flex-col gap-3.5 px-4 py-12 sm:px-7">
     <p class="text-ink-soft max-w-2xl text-base leading-relaxed">
-      Design Scope has been planning and building kitchens, bathrooms and whole-home renovations for
-      Farmington Valley homeowners since {business.foundedYear}, serving{' '}
-      {joinWithAnd(business.townPages)} across Hartford County. Every project starts the same way, a
-      free 45-minute design consultation at our Bloomfield showroom, in your home or by video, where
-      you can handle real cabinetry, countertop and tile samples from brands like{' '}
-      {joinWithAnd(business.supplierBrands)} instead of choosing from a screen. You'll have a
-      written, itemized quote within 24 hours, backed by price matching on competing written
-      estimates, and the same team that designs your project builds it, our own crews, not a
-      rotating list of subcontractors. As members of {joinWithAnd(business.memberships)}, we also
-      handle the building permit paperwork, and every finished room carries a {business.warranty} in
-      writing.
+      Since {business.foundedYear}, Design Scope LLC has been transforming kitchens and bathrooms
+      throughout {joinWithAnd(business.townPages)}, and the greater Farmington Valley. As a
+      family-owned, licensed, and insured design and construction company, we bring design expertise
+      and quality craftsmanship together under one roof.
     </p>
+    <p class="text-ink-soft max-w-2xl text-base leading-relaxed">
+      From custom cabinetry and countertops to tile, fixtures, and finishes, we guide you through
+      every detail of your renovation. Visit our Bloomfield showroom to explore quality products
+      from brands including {joinWithAnd(business.supplierBrands)}.
+    </p>
+    <p class="text-ink-soft max-w-2xl text-base leading-relaxed">
+      Every project begins with a complimentary 45-minute design consultation, followed by a
+      detailed, itemized estimate within 24 hours. Our dedicated team manages your project from
+      design through construction, assists with required permits, and backs every completed project
+      with a {business.warranty} in writing.
+    </p>
+    <p class="text-ink-soft max-w-2xl text-base leading-relaxed">
+      With transparent pricing, competitive price matching, and a commitment to exceptional
+      craftsmanship, we make remodeling a seamless and rewarding experience.
+    </p>
+    <div class="flex flex-col gap-2.5">
+      <p class="max-w-2xl text-base font-bold leading-relaxed">
+        Ready to transform your kitchen or bathroom? Schedule your complimentary design consultation
+        with Design Scope LLC today.
+      </p>
+      <a
+        href="/book/"
+        data-open-booking
+        class="bg-brand text-ink self-start px-5 py-3.5 text-sm font-extrabold"
+      >
+        Book free design consultation
+      </a>
+    </div>
   </section>
 
   <div class="grid gap-3.5 px-4 pb-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
