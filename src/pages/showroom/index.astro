@@ -52,11 +52,13 @@ const categories = [
 // Rewritten 2026-11-20 at Tobi's request from a bulleted list into prose,
 // "for more context" — same real items from the live pages (see comment
 // above), just woven into sentences instead of a plain list.
+// heading/tagline/body replaced 2026-12-02 with the client's own brief copy.
 const exteriorProducts = {
-  heading: 'Exterior building products',
+  heading: 'Exterior Building Products',
+  tagline: 'Quality Materials. Lasting Protection. Exceptional Curb Appeal.',
   body: [
-    'Materials that improve durability, curb appeal and long-term value for residential and commercial properties.',
-    "We supply siding in a range of styles and finishes, roofing products and accessories, and complete window and door systems, along with trim and decorative details that finish off a building's exterior. For outdoor living spaces, we offer decking and railing components and other outdoor living materials, plus the weather-resistant barriers and insulation that protect the building itself.",
+    'Design Scope LLC offers a comprehensive selection of exterior building products designed to enhance durability, energy efficiency, and the appearance of residential and commercial properties.',
+    'From premium siding, roofing materials, windows, and doors to exterior trim, decorative details, decking, and railing systems, we provide quality products to meet a variety of project needs. We also offer weather-resistant barriers and insulation solutions to help protect your property and improve long-term performance.',
   ],
 };
 const interiorProducts = {
@@ -101,13 +103,20 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${busin
         Showroom &amp; products
       </span>
       <h1 class="text-[34px] leading-[1.02] font-black tracking-tight sm:text-[52px]">
-        Experience inspiration in our showroom
+        Experience Inspiration in Our Showroom
       </h1>
+      <p class="text-ink-soft text-[15px] font-bold leading-relaxed">
+        See It. Touch It. Envision It.
+      </p>
       <p class="text-ink-soft text-[15px] leading-relaxed">
-        Step into the Design Scope showroom and discover a space where ideas come to life, kitchen
-        and bath displays, materials, finishes and design elements that help you visualize the
-        possibilities for your home. Explore at your own pace with walk-ins welcome, or schedule a
-        personalized consultation.
+        Step inside the Design Scope showroom and explore the possibilities for your next kitchen or
+        bathroom transformation. Discover thoughtfully selected cabinetry, countertops, tile,
+        fixtures, hardware, and finishes from trusted brands. Experience materials firsthand, gather
+        inspiration, and work with our design team to bring your vision to life.
+      </p>
+      <p class="text-ink-soft text-[15px] leading-relaxed">
+        Walk-ins are welcome, or schedule a complimentary personalized design consultation. We look
+        forward to welcoming you!
       </p>
       <div class="border-border-soft grid grid-cols-2 gap-3.5 border-t border-b py-4">
         <div class="flex flex-col gap-1">
@@ -177,6 +186,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${busin
   <section class="border-border-soft grid gap-7 border-t px-4 py-12 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
     <div class="flex flex-col gap-3">
       <h2 class="text-xl font-black tracking-tight">{exteriorProducts.heading}</h2>
+      <p class="text-sm font-bold">{exteriorProducts.tagline}</p>
       {exteriorProducts.body.map((p) => (
         <p class="text-ink-soft text-sm leading-relaxed">{p}</p>
       ))}
