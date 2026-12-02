@@ -39,8 +39,11 @@ import FinalCta from '../../components/shared/FinalCta.astro';
         About us
       </span>
       <h1 class="text-3xl font-black tracking-tight sm:text-4xl">
-        Family-owned since {business.foundedYear}
+        Design &amp; Craftsmanship Under One Roof
       </h1>
+      <p class="text-muted text-[13px] font-bold tracking-[0.04em] uppercase">
+        Family-Owned. Design-Driven. Since {business.foundedYear}.
+      </p>
       <p class="text-ink-soft max-w-2xl text-base leading-relaxed">
         Design Scope is a locally and family-owned design and construction company proudly serving
         the Farmington Valley since 2016. Licensed and insured, we offer an all-in-one solution that
@@ -58,7 +61,10 @@ import FinalCta from '../../components/shared/FinalCta.astro';
         permits.
       </p>
     </div>
-    <div id="about-video-wrap" class="bg-ink relative min-h-[340px] overflow-hidden rounded-2xl sm:min-h-[420px]">
+    <div
+      id="about-video-wrap"
+      class="bg-ink relative min-h-[340px] overflow-hidden rounded-2xl sm:min-h-[420px]"
+    >
       <button
         type="button"
         id="about-video-play"
@@ -87,32 +93,46 @@ import FinalCta from '../../components/shared/FinalCta.astro';
 
   <section class="border-border flex flex-col gap-4 border-t px-4 py-10 sm:px-7">
     <span class="text-brand-dark text-[10px] font-semibold tracking-[0.35em] uppercase">
-      Meet {business.team.stephen.firstName} {business.team.stephen.lastName}
+      Owner introduction
     </span>
-    <h2 class="text-2xl font-black tracking-tight sm:text-[28px]">{business.team.stephen.role}</h2>
+    <h2 class="text-2xl font-black tracking-tight sm:text-[28px]">Meet Our Founder</h2>
+    <p class="text-ink-soft text-sm font-bold">
+      {business.team.stephen.firstName} {business.team.stephen.lastName},{' '}
+      {business.team.stephen.role}
+    </p>
     <p class="text-ink-soft max-w-2xl text-base leading-relaxed">{business.team.stephen.bio}</p>
   </section>
 
-  <section class="border-border grid gap-7 border-t px-4 py-10 sm:px-7 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
-    <div class="flex flex-col gap-2.5">
+  <section class="border-border flex flex-col gap-7 border-t px-4 py-10 sm:px-7">
+    <div class="flex flex-col gap-2">
       <span class="text-brand-dark text-[10px] font-semibold tracking-[0.35em] uppercase">
-        What we promise
+        Company promise
       </span>
-      <ul class="text-ink-soft flex flex-col gap-1.5 text-sm leading-relaxed">
-        {business.promises.map((p) => (
-          <li>{p}</li>
-        ))}
-      </ul>
+      <h2 class="text-2xl font-black tracking-tight sm:text-[28px]">
+        Built on Trust. Defined by Quality.
+      </h2>
     </div>
-    <div class="flex flex-col gap-2.5">
-      <span class="text-brand-dark text-[10px] font-semibold tracking-[0.35em] uppercase">
-        Memberships
-      </span>
-      <ul class="text-ink-soft flex flex-col gap-1.5 text-sm leading-relaxed">
-        {business.memberships.map((m) => (
-          <li>{m}</li>
-        ))}
-      </ul>
+    <div class="grid gap-7 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
+      <div class="flex flex-col gap-2.5">
+        <span class="text-brand-dark text-[10px] font-semibold tracking-[0.35em] uppercase">
+          What we promise
+        </span>
+        <ul class="text-ink-soft flex flex-col gap-1.5 text-sm leading-relaxed">
+          {business.promises.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <span class="text-brand-dark text-[10px] font-semibold tracking-[0.35em] uppercase">
+          Memberships
+        </span>
+        <ul class="text-ink-soft flex flex-col gap-1.5 text-sm leading-relaxed">
+          {business.memberships.map((m) => (
+            <li>{m}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
