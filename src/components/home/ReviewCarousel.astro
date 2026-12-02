@@ -5,6 +5,7 @@
 // instead of the handoff's React track, so it still works with Astro's
 // zero-JS-by-default model and needs no new dependency.
 import { getAllReviews, getReviewsSettings } from '../../lib/content';
+import { business } from '../../data/business';
 
 const sampleReviews = await getAllReviews();
 const sampleAggregateRating = await getReviewsSettings();
@@ -99,9 +100,21 @@ const sampleAggregateRating = await getReviewsSettings();
     </div>
   </div>
 
-  <span class="text-on-dark-muted text-center text-[11px] sm:text-left">
-    Real reviews from our Google Business Profile.
-  </span>
+  <div class="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <span class="text-on-dark-muted text-center text-[11px] sm:text-left">
+      Real reviews from our Google Business Profile.
+    </span>
+    {business.googleWriteReviewUrl && (
+      <a
+        href={business.googleWriteReviewUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="border-paper/40 flex-shrink-0 border-[1.5px] px-4.5 py-2.5 text-[12.5px] font-extrabold"
+      >
+        Leave a review →
+      </a>
+    )}
+  </div>
 </section>
 
 <script>
