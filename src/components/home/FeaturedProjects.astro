@@ -88,13 +88,19 @@ const blocks = [
           sizes="(min-width: 640px) 33vw, 100vw"
           class="aspect-[4/3] w-full object-cover"
         />
-        <div class="flex flex-col items-center gap-2 text-center sm:items-start sm:text-left">
+        <div class="flex flex-1 flex-col items-center gap-2 text-center sm:items-start sm:text-left">
           <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
             {block.cat}
           </span>
           <h3 class="text-[22px] font-black tracking-tight">{block.h2}</h3>
           <p class="text-ink-soft max-w-xl text-base leading-relaxed">{block.p}</p>
-          <TextLink href={block.href} label={block.cta} />
+          <!-- mt-auto pins the CTA to the bottom of this flex-1 column, so it
+               lands on the same row across all 4 cards regardless of how many
+               lines each card's own paragraph wraps to (desktop grid only —
+               grid items stretch to the row's full height by default). -->
+          <div class="mt-auto">
+            <TextLink href={block.href} label={block.cta} />
+          </div>
         </div>
       </div>
     ))}
