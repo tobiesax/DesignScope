@@ -94,27 +94,31 @@ const townLinks = business.townPages.map((name) => ({
       </a>
     </div>
 
-    <!-- Mobile-centered (Tobi's request, 2026-11-28), desktop left-aligned
-         — back to this split now that the whole-footer centering
-         experiment above is rolled back on desktop. Still combines the
-         address and hours into one flowing line on desktop (also Tobi's
-         request). -->
-    <address class="flex flex-col items-center gap-2 text-center text-[12.5px] leading-relaxed not-italic sm:items-start sm:text-left">
+    <!-- Rebuilt 2026-12-02 at Tobi's request to match the Showroom page's
+         own Address/Hours layout (labeled blocks with line breaks)
+         instead of the old flowing comma/bullet-separated line. -->
+    <address class="flex flex-col items-center gap-3 text-center text-[12.5px] leading-relaxed not-italic sm:items-start sm:text-left">
       <span class="text-brand mb-1 text-[9.5px] font-bold tracking-[0.25em] uppercase">Visit</span>
-      <span class="sm:hidden">
-        {business.showroom.streetAddress}, {business.showroom.city}, {business.showroom.state}{' '}
-        {business.showroom.postalCode}
-      </span>
-      <span class="text-on-dark-muted sm:hidden">
-        {business.hours.weekday} · {business.hours.weekend}
-      </span>
-      <span class="hidden sm:inline">
-        {business.showroom.streetAddress}, {business.showroom.city}, {business.showroom.state}{' '}
-        {business.showroom.postalCode}{' '}
-        <span class="text-on-dark-muted">
-          · {business.hours.weekday} · {business.hours.weekend}
+      <div class="flex flex-col gap-1">
+        <span class="text-on-dark-muted text-[9.5px] font-bold tracking-[0.2em] uppercase">
+          Address
         </span>
-      </span>
+        <span class="font-bold">
+          {business.showroom.streetAddress}
+          <br />
+          {business.showroom.city}, {business.showroom.state} {business.showroom.postalCode}
+        </span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="text-on-dark-muted text-[9.5px] font-bold tracking-[0.2em] uppercase">
+          Hours
+        </span>
+        <span class="font-bold">
+          {business.hours.weekday}
+          <br />
+          {business.hours.weekend}
+        </span>
+      </div>
       <a href={`mailto:${business.email}`} class="hover:text-brand">
         {business.email}
       </a>
