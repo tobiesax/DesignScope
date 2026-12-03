@@ -15,20 +15,15 @@ export const business = {
 
   // Resolved 2026-11-24 — client confirmed by reply to the "beating the
   // deadline" doc: (860) 794-8739 is the one line Design Scope actually has
-  // ("we only have the 8607948739 line"). (860) 264-5275 is Hibu's own
-  // tracking number, not Design Scope's — Stephen is trying to negotiate
-  // keeping it from Hibu before the 2026-12-03 contract end, but it may not
-  // survive, so it's kept here for reference only and no longer used as the
-  // site's primary number. (860) 773-0801 was dropped entirely — there is
-  // no separate texting-offers line, just the one number above.
+  // ("we only have the 8607948739 line"). (860) 773-0801 was dropped
+  // entirely — there is no separate texting-offers line, just the one
+  // number above. (860) 264-5275 (Hibu's own tracking number) is fully
+  // resolved as of 2026-12-03 — Stephen confirmed he's not keeping it,
+  // so it's gone from everywhere, not just the site.
   phone: {
     main: '(860) 794-8739',
     mainTel: '+18607948739',
   },
-
-  // Hibu's tracking number — not displayed on the site; see the comment on
-  // `phone` above. Remove this once Stephen confirms whether he kept it.
-  legacyHibuTrackingNumber: '(860) 264-5275',
 
   email: 'contact@designscopellc.com',
 
