@@ -51,7 +51,7 @@ const formatDate = (iso: string) =>
   </nav>
 
   <div class="mx-auto flex max-w-[780px] flex-col gap-3.5 px-4 sm:px-7">
-    <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
+    <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase">
       {post.category} · {readTime(post)} · {formatDate(post.date)}
     </span>
     <h1 class="text-[34px] leading-[1.05] font-black tracking-tight sm:text-[52px]">
@@ -111,7 +111,7 @@ const formatDate = (iso: string) =>
               alt={p.title}
               class="h-[180px] w-full object-cover"
             />
-            <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
+            <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase">
               {p.category} · {readTime(p)}
             </span>
             <span class="text-[16px] leading-snug font-extrabold">{p.title}</span>

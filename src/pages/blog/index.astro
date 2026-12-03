@@ -23,7 +23,7 @@ const formatDate = (iso: string) =>
   active="blog"
 >
   <section class="flex flex-col gap-3.5 px-4 py-11 pb-6 sm:px-7">
-    <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
+    <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase">
       Advice &amp; ideas
     </span>
     <h1 class="text-[34px] leading-[1.02] font-black tracking-tight sm:text-[52px]">
@@ -94,7 +94,7 @@ const formatDate = (iso: string) =>
           alt={post.title}
           class="h-[180px] w-full object-cover"
         />
-        <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase before:block before:h-0.5 before:w-5 before:flex-shrink-0 before:bg-brand before:content-['']">
+        <span class="flex items-center gap-2.5 text-[10px] font-extrabold tracking-[0.3em] uppercase">
           {post.category} · {readTime(post)}
         </span>
         <span class="text-[16px] leading-snug font-extrabold">{post.title}</span>
