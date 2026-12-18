@@ -23,18 +23,56 @@ import { business } from '../../data/business';
 // back out instead, to carry more of that context itself rather than
 // just pointing elsewhere for it. Same confirmed facts as /about/'s own
 // opening paragraph, just phrased for a shorter homepage teaser.
+//
+// Layout (2026-12-18, Tobi's request): the old side-by-side grid read as two
+// disconnected blocks on wide screens, with a lot of dead space around the
+// shorter paragraphs. Switched to a magazine-style float instead — the video
+// sits at the top right and the paragraphs wrap around it, so it reads as one
+// continuous block of copy with the video embedded in it, closing up once the
+// text runs past its bottom edge. Float only kicks in at sm+; on mobile the
+// video just stacks above the text at full width.
 ---
 
 <section class="border-b border-[#e8e8e8]">
-  <div class="grid [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
-    <div class="flex flex-col items-center gap-4 px-4 py-14 text-center sm:items-start sm:px-7 sm:text-left">
-      <h2 class="text-[26px] font-black tracking-tight sm:text-[34px]">
-        Design &amp; Craftsmanship Under One Roof
-      </h2>
-      <p class="text-muted text-[13px] font-bold tracking-[0.04em] uppercase">
-        Family-Owned. Design-Driven. Since {business.foundedYear}.
-      </p>
-      <p class="text-muted max-w-xl text-base leading-relaxed">
+  <div class="mx-auto max-w-4xl px-4 py-14 text-center sm:px-7 sm:text-left">
+    <h2 class="text-[26px] font-black tracking-tight sm:text-[34px]">
+      Design &amp; Craftsmanship Under One Roof
+    </h2>
+    <p class="text-muted mt-2 text-[13px] font-bold tracking-[0.04em] uppercase">
+      Family-Owned. Design-Driven. Since {business.foundedYear}.
+    </p>
+
+    <div class="mt-8">
+      <div
+        id="home-about-video-wrap"
+        class="bg-ink relative mx-auto mb-6 aspect-video w-full overflow-hidden rounded-2xl sm:float-right sm:mx-0 sm:mb-6 sm:ml-8 sm:w-[300px] md:w-[360px] lg:w-[420px]"
+      >
+        <button
+          type="button"
+          id="home-about-video-play"
+          aria-label="Play: an introduction to Design Scope"
+          class="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center border-0 p-0"
+          style={`background-image:url('/media/about-office-poster.webp');background-size:cover;background-position:center;`}
+        >
+          <span class="bg-ink/35 absolute inset-0"></span>
+          <span class="relative z-[1] flex h-14 w-20 flex-shrink-0 items-center justify-center rounded-[22px] bg-[#ff0000] text-white">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+        </button>
+        <video
+          id="home-about-video"
+          class="hidden h-full w-full object-cover"
+          src="/media/about-intro-video.mp4"
+          poster="/media/about-office-poster.webp"
+          controls
+          playsinline
+          preload="none"
+        />
+      </div>
+
+      <p class="text-muted text-base leading-relaxed">
         Design Scope is a locally and family-owned design and construction company proudly serving
         the Farmington Valley since 2016. Licensed and insured, we offer an all-in-one solution that
         combines thoughtful design, quality products, and expert craftsmanship under one roof. From
@@ -45,45 +83,18 @@ import { business } from '../../data/business';
         match your taste, needs, and budget. With free design consultations, we make it easy to
         bring your vision to life.
       </p>
-      <p class="text-muted max-w-xl text-base leading-relaxed">
+      <p class="text-muted mt-4 text-base leading-relaxed">
         Whether your project is large or small, you can expect honest pricing with no hidden fees,
         clear communication, and quality workmanship.
       </p>
-      <p class="text-muted max-w-xl text-base leading-relaxed">
+      <p class="text-muted mt-4 text-base leading-relaxed">
         We're committed to making your experience simple and stress-free, offering walk-ins,
         same-day appointments (based on availability), and weekend appointments to fit your
         schedule. We provide free, no-obligation quotes within 24 hours, honor price matching on
         comparable written estimates, and can even assist with insurance paperwork and required
         permits.
       </p>
-    </div>
-    <div
-      id="home-about-video-wrap"
-      class="bg-ink relative aspect-video overflow-hidden rounded-2xl sm:mt-20"
-    >
-      <button
-        type="button"
-        id="home-about-video-play"
-        aria-label="Play: an introduction to Design Scope"
-        class="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center border-0 p-0"
-        style={`background-image:url('/media/about-office-poster.webp');background-size:cover;background-position:center;`}
-      >
-        <span class="bg-ink/35 absolute inset-0"></span>
-        <span class="relative z-[1] flex h-14 w-20 flex-shrink-0 items-center justify-center rounded-[22px] bg-[#ff0000] text-white">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </span>
-      </button>
-      <video
-        id="home-about-video"
-        class="hidden h-full w-full object-cover"
-        src="/media/about-intro-video.mp4"
-        poster="/media/about-office-poster.webp"
-        controls
-        playsinline
-        preload="none"
-      />
+      <div class="clear-both"></div>
     </div>
   </div>
 </section>
