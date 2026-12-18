@@ -280,8 +280,8 @@ of these:
       through Hibu — `business.ts` now has a `// TODO: confirm ownership before launch`
       comment on both
 - [ ] Final budget bands (see above)
-- [ ] Date of publishing for `/terms/` and `/privacy/` — both currently show
-      `[DATE OF PUBLISHING]`
+- [x] Date of publishing for `/terms/` and `/privacy/` — filled in 2026-12-18 as part of the
+      pre-launch compliance check (`business.ts`'s `legalDocsLastUpdated`), ahead of Dec 22
 - [ ] `VITE_GHL_WEBHOOK_URL` was in the spec but isn't used — see "GHL webhook" above; the
       real open item is still `GHL_INBOUND_WEBHOOK_URL` under "Infrastructure"
 

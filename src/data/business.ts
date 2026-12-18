@@ -291,3 +291,8 @@ export const smsConsentText =
 // "Confirm the budget bands with Stephen" — so this picks one (the wider,
 // BookingModal set) as canonical rather than guessing a third.
 export const budgetBands = ['Under $25k', '$25k–$50k', '$50k–$100k', '$100k+', 'Not sure yet'];
+
+// Shared "Last updated" date for /terms/ and /privacy/ (2026-12-18, replacing the
+// `[DATE OF PUBLISHING]` placeholder both pages carried — CONTENT_GAPS.md "Still open").
+// One constant so both pages stay in sync; bump this whenever either page's wording changes.
+export const legalDocsLastUpdated = 'December 18, 2026';
