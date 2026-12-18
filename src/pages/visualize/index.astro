@@ -54,8 +54,26 @@ const options = {
       <h1 class="text-2xl font-black tracking-tight">The visualizer isn't available right now</h1>
       <p class="text-ink-soft">
         Book a free consultation instead and we'll walk through ideas together.{' '}
-        <a href="/book/" data-open-booking class="text-brand-dark font-bold">
-          Book a consultation →
+        <a
+          href="/book/"
+          data-open-booking
+          class="group text-brand-dark inline-flex items-center gap-1 font-bold"
+        >
+          Book a consultation
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
         </a>
       </p>
     </section>
