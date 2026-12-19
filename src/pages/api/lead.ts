@@ -51,6 +51,39 @@ interface LeadPayload {
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 
+// Cloudflare Turnstile verification. Added 2026-12-19 after the honeypot +
+// time-to-submit checks proved insufficient — spam leads (fake reviews,
+// cold pitches, scam contacts) were reaching the real GHL pipeline and
+// burning notification credits. Fails *open* when TURNSTILE_SECRET_KEY
+// isn't set (e.g. local dev) since this is an additive anti-spam layer,
+// not a core promise to the visitor like the GHL webhook below — unlike
+// that webhook, there's nothing false to tell a visitor if this is skipped.
+async function verifyTurnstile(token: string, ip: string | null): Promise<boolean> {
+  const secret = import.meta.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    console.warn('TURNSTILE_SECRET_KEY is not set — skipping bot verification');
+    return true;
+  }
+  if (!token) return false;
+
+  try {
+    const params = new URLSearchParams();
+    params.set('secret', secret);
+    params.set('response', token);
+    if (ip) params.set('remoteip', ip);
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params,
+    });
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true;
+  } catch (err) {
+    console.error('Turnstile verification request failed', err);
+    return false;
+  }
+}
+
 export const POST: APIRoute = async ({ request }) => {
   let body: Record<string, unknown>;
   try {
@@ -69,6 +102,16 @@ export const POST: APIRoute = async ({ request }) => {
   const renderedAt = Number(body.rendered_at);
   if (!renderedAt || Date.now() - renderedAt < 2000) {
     return json({ ok: false, error: 'Invalid request' }, 400);
+  }
+
+  const clientIp =
+    request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for');
+  const humanVerified = await verifyTurnstile(str(body.turnstile_token), clientIp);
+  if (!humanVerified) {
+    return json(
+      { ok: false, error: 'We could not verify that request. Please call or text us instead.' },
+      400,
+    );
   }
 
   const first_name = str(body.first_name);

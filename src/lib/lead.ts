@@ -3,6 +3,7 @@
 // GHL lead payload (HANDOFF.md section 7) and GTM event firing
 // (HANDOFF.md section 8) in one place instead of four copies.
 import { smsConsentText } from '../data/business';
+import { getTurnstileToken } from './turnstile';
 
 export interface LeadFields {
   first_name: string;
@@ -89,6 +90,7 @@ export function pushDataLayer(event: string, params: Record<string, unknown> = {
 
 /** POSTs a lead to /api/lead and fires `generate_lead` on success. */
 export async function submitLead(fields: LeadFields): Promise<{ ok: boolean; error?: string }> {
+  const turnstileToken = await getTurnstileToken();
   const body = {
     ...readFirstTouch(),
     page: window.location.pathname,
@@ -100,6 +102,7 @@ export async function submitLead(fields: LeadFields): Promise<{ ok: boolean; err
     sms_consent_text: smsConsentText,
     consent_timestamp: new Date().toISOString(),
     source_url: window.location.href,
+    turnstile_token: turnstileToken,
   };
 
   try {
