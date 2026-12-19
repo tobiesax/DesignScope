@@ -62,14 +62,17 @@ export async function getTurnstileToken(): Promise<string> {
   if (!SITE_KEY) return '';
 
   const ready = await waitForTurnstile(8000);
-  if (!ready) return '';
+  if (!ready) {
+    console.warn('[turnstile] api.js never loaded (script blocked or network issue)');
+    return '';
+  }
 
   const container = ensureContainer();
   if (widgetId !== null) {
     try {
       window.turnstile!.remove(widgetId);
-    } catch {
-      // ignore
+    } catch (err) {
+      console.warn('[turnstile] remove() on previous widget threw', err);
     }
     widgetId = null;
   }
@@ -81,16 +84,31 @@ export async function getTurnstileToken(): Promise<string> {
       settled = true;
       resolve(token);
     };
-    widgetId = window.turnstile!.render(container, {
-      sitekey: SITE_KEY,
-      appearance: 'interaction-only',
-      callback: (token: string) => finish(token),
-      'error-callback': () => finish(''),
-      'expired-callback': () => finish(''),
-    });
+    try {
+      widgetId = window.turnstile!.render(container, {
+        sitekey: SITE_KEY,
+        appearance: 'interaction-only',
+        callback: (token: string) => finish(token),
+        'error-callback': (code: unknown) => {
+          console.warn('[turnstile] error-callback fired', code);
+          finish('');
+        },
+        'expired-callback': () => {
+          console.warn('[turnstile] expired-callback fired');
+          finish('');
+        },
+      });
+    } catch (err) {
+      console.warn('[turnstile] render() threw', err);
+      finish('');
+      return;
+    }
     // Longer than the script-load wait: leaves room for a visitor to
     // actually see and click a challenge if one appears, rather than
     // just for the API script to load.
-    setTimeout(() => finish(''), 15000);
+    setTimeout(() => {
+      if (!settled) console.warn('[turnstile] timed out waiting for a token after 15s');
+      finish('');
+    }, 15000);
   });
 }

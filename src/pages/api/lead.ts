@@ -106,8 +106,13 @@ export const POST: APIRoute = async ({ request }) => {
 
   const clientIp =
     request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for');
-  const humanVerified = await verifyTurnstile(str(body.turnstile_token), clientIp);
+  const turnstileToken = str(body.turnstile_token);
+  const humanVerified = await verifyTurnstile(turnstileToken, clientIp);
   if (!humanVerified) {
+    console.warn(
+      'Turnstile verification failed',
+      turnstileToken ? 'token present but rejected' : 'token was empty',
+    );
     return json(
       { ok: false, error: 'We could not verify that request. Please call or text us instead.' },
       400,
