@@ -1,7 +1,17 @@
 // Cloudflare Turnstile token helper, shared by submitLead() so none of the
-// 4 lead forms need their own widget markup. Renders one invisible widget
-// (lazily, off-screen) and re-renders it fresh on every call so each
-// submission gets its own unexpired token.
+// 4 lead forms need their own widget markup. Renders one widget (lazily)
+// and re-renders it fresh on every call so each submission gets its own
+// unexpired token.
+//
+// The container must stay on-screen (small, bottom-right corner) rather
+// than positioned off-screen: with `appearance: 'interaction-only'` it
+// takes no visible space for a normal visitor, but if Cloudflare's
+// "Managed" mode (our widget's configured mode) decides a visit needs a
+// checkbox challenge, it renders into this exact container — an
+// off-screen container can never be seen or clicked, so that challenge
+// silently times out and every submission fails. (Found 2026-12-19: the
+// first live test failed this way, with no server-side evidence at all
+// since /api/lead just saw an empty token and rejected it.)
 
 declare global {
   interface Window {
@@ -21,8 +31,9 @@ function ensureContainer(): HTMLElement {
   if (!containerEl) {
     containerEl = document.createElement('div');
     containerEl.style.position = 'fixed';
-    containerEl.style.bottom = '0';
-    containerEl.style.left = '-9999px';
+    containerEl.style.bottom = '12px';
+    containerEl.style.right = '12px';
+    containerEl.style.zIndex = '2147483647';
     document.body.appendChild(containerEl);
   }
   return containerEl;
@@ -72,10 +83,14 @@ export async function getTurnstileToken(): Promise<string> {
     };
     widgetId = window.turnstile!.render(container, {
       sitekey: SITE_KEY,
+      appearance: 'interaction-only',
       callback: (token: string) => finish(token),
       'error-callback': () => finish(''),
       'expired-callback': () => finish(''),
     });
-    setTimeout(() => finish(''), 8000);
+    // Longer than the script-load wait: leaves room for a visitor to
+    // actually see and click a challenge if one appears, rather than
+    // just for the API script to load.
+    setTimeout(() => finish(''), 15000);
   });
 }
